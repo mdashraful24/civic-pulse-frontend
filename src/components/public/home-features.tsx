@@ -12,7 +12,7 @@ const features = [
 export function HomeFeatures() {
   return (
     <section id="features" className="border-y border-line bg-surface-muted/60">
-      <div className="mx-auto w-full max-w-7xl px-4 py-20">
+      <div className="mx-auto w-full max-w-7xl px-4 py-10 md:py-14 lg:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand">Platform features</p>

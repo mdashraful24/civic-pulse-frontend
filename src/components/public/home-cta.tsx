@@ -5,7 +5,7 @@ import type { AuthUser } from "@/lib/types";
 
 export function HomeCta({ user }: { user: AuthUser | null }) {
   return (
-    <section className="mx-auto w-full max-w-7xl px-4 py-20">
+    <section className="mx-auto w-full max-w-7xl px-4 py-10 md:py-14 lg:py-20">
       <div className="overflow-hidden rounded-[28px] bg-brand-solid px-6 py-10 text-white shadow-lg shadow-brand/20 sm:px-10 sm:py-12">
         <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-center">
           <div>

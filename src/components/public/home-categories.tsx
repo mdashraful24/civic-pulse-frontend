@@ -5,7 +5,7 @@ import { CATEGORY_OPTIONS } from "@/lib/constants";
 export function HomeCategories() {
   return (
     <section id="categories" className="border-y border-line bg-surface/50">
-      <div className="mx-auto w-full max-w-7xl px-4 py-20">
+      <div className="mx-auto w-full max-w-7xl px-4 py-10 md:py-14 lg:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-sm font-bold uppercase tracking-widest text-brand">

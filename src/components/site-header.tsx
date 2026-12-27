@@ -73,7 +73,7 @@ export function SiteHeader() {
       ref={headerRef}
       className="sticky top-0 z-40 border-b border-line/80 bg-paper/95 backdrop-blur-md"
     >
-      <div className="mx-auto flex h-16 w-full max-w-312 items-center justify-between gap-3 sm:gap-4">
+      <div className="mx-auto flex h-16 w-full max-w-312 items-center justify-between gap-3 sm:gap-4 px-4 lg:px-0">
         <Logo />
 
         <nav className="hidden items-center gap-0.5 lg:flex">
@@ -97,7 +97,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           {loading ? (
             <div className="h-10 w-36 animate-pulse rounded-xl bg-stone-200/70" />
           ) : user ? (
@@ -108,7 +108,7 @@ export function SiteHeader() {
               </Link>
               <Link
                 href="/dashboard/profile"
-                className="flex items-center gap-2 rounded-full p-1 transition hover:bg-ink/5"
+                className="flex items-center gap-2 rounded-full transition hover:bg-ink/5 shadow"
                 title={`${user.name} · ${roleLabels[user.role]}`}
               >
                 <Avatar name={user.name} src={user.imageUrl} size="sm" />
