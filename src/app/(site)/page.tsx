@@ -329,7 +329,7 @@ export default function LandingPage() {
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand transition group-hover:bg-brand-solid group-hover:text-white">
                   <CategoryIcon category={category.value} className="h-5 w-5" />
                 </span>
-                <p className="mt-4 text-xl font-bold text-ink">
+                <p className="mt-5 text-xl font-bold text-ink">
                   {category.label}
                 </p>
                 <p className="mt-3 text-[1.05rem] text-stone-700 dark:text-slate-300/90">
@@ -345,23 +345,23 @@ export default function LandingPage() {
         id="features"
         className="border-y border-line bg-surface-muted/60"
       >
-        <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand">
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand">
                 Platform features
               </p>
-              <h2 className="mt-2 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ink">
+              <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ink">
                 Everything a neighborhood needs to move from complaint to fix.
               </h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-stone-500">
+            <p className="lg:max-w-sm text-[1.1rem] text-stone-700 dark:text-slate-300/90">
               One shared record for residents, administrators and field teams —
               with no lost updates.
             </p>
           </div>
 
-          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => (
               <article
                 key={feature.title}
@@ -370,10 +370,10 @@ export default function LandingPage() {
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand transition group-hover:bg-brand-solid group-hover:text-white">
                   <feature.icon className="h-5 w-5" />
                 </span>
-                <h3 className="mt-5 text-base font-bold text-ink">
+                <h3 className="mt-5 text-xl font-bold text-ink">
                   {feature.title}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-stone-500">
+                <p className="mt-3 text-[1.05rem] text-stone-700 dark:text-slate-300/90">
                   {feature.text}
                 </p>
               </article>
