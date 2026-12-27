@@ -30,7 +30,7 @@ export function IssueCard({
       <div
         className={cn(
           "relative w-full overflow-hidden bg-stone-100",
-          compact ? "h-28" : "aspect-[16/9]",
+          compact ? "h-28" : "aspect-video",
         )}
       >
         {issue.imageUrl ? (
@@ -56,26 +56,26 @@ export function IssueCard({
       </div>
 
       <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-500">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-slate-700 dark:text-slate-300/90">
           <span>{categoryLabels[issue.category]}</span>
-          <span className="h-1 w-1 rounded-full bg-stone-300" />
+          <span className="h-1 w-1 rounded-full bg-slate-700 dark:bg-slate-300/90" />
           <span>{timeAgo(issue.createdAt)}</span>
         </div>
-        <h3 className="mt-2 line-clamp-2 text-[15px] font-bold leading-snug tracking-tight text-ink transition group-hover:text-brand">
+        <h3 className="mt-5 line-clamp-2 text-[1.3rem] font-bold leading-snug tracking-tight text-ink transition group-hover:text-brand">
           {issue.title}
         </h3>
         {compact ? null : (
-          <p className="mt-2 line-clamp-2 text-sm leading-6 text-stone-500">
+          <p className="my-3 line-clamp-2 text-[1.05rem] text-slate-700 dark:text-slate-300/90">
             {truncate(issue.description, 130)}
           </p>
         )}
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-line/70 pt-3.5 text-xs text-stone-500">
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-line/70 pt-3.5 text-[0.9rem] text-slate-700 dark:text-slate-300/90">
           <span className="flex min-w-0 items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-stone-400" />
+            <MapPin className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{issue.location}</span>
           </span>
           {issue.assignee ? (
-            <span className="shrink-0 text-[11px] text-stone-400">
+            <span className="shrink-0 text-sm text-slate-700 dark:text-slate-300/90">
               {issue.assignee.name.split(" ")[0]}
             </span>
           ) : null}
