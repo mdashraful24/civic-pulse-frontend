@@ -100,13 +100,14 @@ export default function LandingPage() {
     <main className="flex-1 overflow-x-hidden">
       <section className="relative overflow-x-hidden">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_80%_10%,#d8e9df_0,transparent_38%),radial-gradient(circle_at_10%_80%,#f6e2bf_0,transparent_35%)] dark:bg-[radial-gradient(circle_at_80%_10%,#123a2f_0,transparent_38%),radial-gradient(circle_at_10%_80%,#3a2d16_0,transparent_35%)]" />
-        <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 pb-14 pt-10 sm:gap-12 sm:px-6 sm:pb-16 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:px-8 lg:pb-24 lg:pt-20">
+        <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 pb-14 pt-10 sm:gap-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:px-8">
           <div className="min-w-0">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-surface/70 px-3 py-1.5 text-[12px] font-semibold text-brand shadow-sm backdrop-blur">
+            <div className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-surface/70 px-3 py-1 text-[1rem] font-semibold text-brand shadow-sm backdrop-blur">
               <Sparkles className="h-3.5 w-3.5" />
               Community-powered civic action
             </div>
-            <h1 className="mt-4 max-w-2xl text-[36px] font-semibold leading-none tracking-[-0.045em] text-ink xs:text-[44px] sm:text-6xl lg:text-[68px]">
+
+            <h1 className="mt-6 max-w-xl lg:max-w-2xl text-5xl md:text-7xl font-semibold tracking-[-0.03em] text-ink">
               See it. Report it.{" "}
               <span className="relative whitespace-nowrap text-brand">
                 Fix it.
@@ -125,13 +126,14 @@ export default function LandingPage() {
                 </svg>
               </span>
             </h1>
-            <p className="mt-4 max-w-xl text-[15px] leading-6 text-stone-600 sm:mt-6 sm:text-lg sm:leading-7">
+
+            <p className="pt-8 md:pt-12 text-lg md:text-xl dark:text-slate-300/90 leading-relaxed">
               CivicPulse turns everyday neighborhood problems into visible,
               trackable work. Report a pothole, a dark street or a blocked drain
               — then watch the progress happen in public.
             </p>
 
-            <div className="mt-7 flex flex-col items-stretch gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+            <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
               {user ? (
                 <Link
                   href={
@@ -161,7 +163,7 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            <div className="mt-8 grid w-full max-w-xl grid-cols-3 divide-x divide-line/80 rounded-2xl border border-line bg-surface/65 p-1 shadow-sm backdrop-blur">
+            <div className="mt-10 grid w-full lg:max-w-xl grid-cols-3 divide-x divide-line/80 rounded-2xl border border-line bg-surface/65 p-1 shadow-sm backdrop-blur">
               <HeroStat
                 label="Issues shared"
                 value={totalCount}
@@ -183,12 +185,12 @@ export default function LandingPage() {
           <div className="relative min-w-0">
             <div className="absolute -inset-2 -z-10 rounded-4xl border border-brand/10 bg-brand/5 drop-shadow sm:-inset-4" />
             <div className="overflow-hidden rounded-[22px] border border-line bg-surface shadow-2xl shadow-black/20 sm:rounded-[28px]">
-              <div className="flex items-center justify-between border-b border-line bg-surface-muted px-4 py-3 sm:px-5 sm:py-4">
+              <div className="flex items-start justify-between border-b border-line bg-surface-muted px-4 py-3 sm:px-5 sm:py-4">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500 sm:text-[11px]">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-stone-600 dark:text-slate-300/80">
                     Live community pulse
                   </p>
-                  <p className="mt-0.5 truncate text-sm font-semibold text-ink sm:mt-1">
+                  <p className="mt-2 truncate text-sm font-semibold text-ink">
                     This neighborhood, right now
                   </p>
                 </div>
@@ -199,26 +201,26 @@ export default function LandingPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-px border-b border-line bg-line">
-                <div className="bg-surface px-4 py-3 sm:px-5 sm:py-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-stone-500 sm:text-[11px]">
+                <div className="bg-surface px-4 py-3 sm:px-5 sm:py-3">
+                  <p className="text-[0.8rem] font-semibold uppercase tracking-wider text-stone-600 dark:text-slate-300/80">
                     Reports
                   </p>
-                  <p className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
+                  <p className="mt-0.5 text-2xl font-bold tracking-tight">
                     {formatNumber(totalCount)}
                   </p>
                 </div>
-                <div className="bg-surface px-4 py-3 sm:px-5 sm:py-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-stone-500 sm:text-[11px]">
+                <div className="bg-surface px-4 py-3 sm:px-5 sm:py-3">
+                  <p className="text-[0.8rem] font-semibold uppercase tracking-wider text-stone-600 dark:text-slate-300/80">
                     Resolved
                   </p>
-                  <p className="mt-1 text-xl font-bold tracking-tight text-brand sm:text-2xl">
+                  <p className="mt-0.5 text-2xl font-bold tracking-tight text-brand">
                     {formatNumber(resolvedCount)}
                   </p>
                 </div>
               </div>
 
               <div className="px-4 pt-4 sm:px-5 sm:pt-5">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center justify-between text-[0.85rem] text-stone-600 dark:text-slate-300/80">
                   <span className="font-semibold text-stone-600">
                     Resolution rate
                   </span>
@@ -250,17 +252,17 @@ export default function LandingPage() {
                       href={`/issues/${issue.id}`}
                       className="flex min-w-0 items-center gap-2.5 rounded-xl p-2 transition hover:bg-stone-50 sm:gap-3"
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
                         <CategoryIcon
                           category={issue.category}
                           className="h-4 w-4"
                         />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[13px] font-semibold text-ink">
+                        <span className="block truncate text-sm font-semibold text-ink">
                           {issue.title}
                         </span>
-                        <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-stone-500">
+                        <span className="mt-1 flex items-center gap-1.5 text-xs text-stone-600 dark:text-slate-300/85 truncate">
                           <MapPin className="h-3 w-3 shrink-0" />
                           <span className="truncate">{issue.location}</span>
                           <span className="hidden xs:inline">·</span>
@@ -275,8 +277,8 @@ export default function LandingPage() {
                     </Link>
                   ))
                 ) : (
-                  <div className="rounded-xl bg-stone-50 px-3 py-5 text-center text-sm text-stone-500 sm:px-4 sm:py-6">
-                    No reports yet. Be the first to put your neighbourhood on
+                  <div className="rounded-xl bg-stone-50 px-3 py-5 text-center text-sm text-stone-600 dark:text-slate-300/80 sm:px-4 sm:py-6">
+                    No reports yet. Be the first to put your neighborhood on
                     the map.
                   </div>
                 )}
@@ -285,7 +287,7 @@ export default function LandingPage() {
               <div className="border-t border-line bg-surface-muted px-4 py-2.5 sm:px-5 sm:py-3">
                 <Link
                   href="/issues"
-                  className="flex items-center justify-between text-xs font-semibold text-brand hover:text-brand-dark"
+                  className="flex items-center justify-between text-xs font-bold text-brand hover:text-brand-dark"
                 >
                   See every issue
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -564,14 +566,14 @@ function HeroStat({
 }) {
   return (
     <div className="px-2 py-2.5 text-center sm:px-3 sm:py-3">
-      <div className="text-base font-bold tracking-tight text-ink sm:text-lg lg:text-xl">
+      <div className="text-xl font-bold tracking-tight text-ink">
         {loading ? (
           <Skeleton className="mx-auto h-5 w-8 sm:h-6 sm:w-10" />
         ) : (
           formatNumber(value)
         )}
       </div>
-      <p className="mt-0.5 text-[9px] font-semibold uppercase tracking-wider text-stone-500 sm:text-[10px] lg:text-[11px]">
+      <p className="mt-0.5 text-sm font-semibold uppercase tracking-wider text-stone-700 dark:text-slate-300">
         {label}
       </p>
     </div>
