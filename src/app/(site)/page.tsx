@@ -299,7 +299,7 @@ export default function LandingPage() {
       </section>
 
       <section id="categories" className="border-y border-line bg-surface/50">
-        <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl px-4 py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-sm font-bold uppercase tracking-widest text-brand">
@@ -345,7 +345,7 @@ export default function LandingPage() {
         id="features"
         className="border-y border-line bg-surface-muted/60"
       >
-        <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl px-4 py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand">
@@ -384,21 +384,21 @@ export default function LandingPage() {
 
       <section
         id="how-it-works"
-        className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
+        className="mx-auto w-full max-w-7xl px-4 py-20"
       >
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           <div className="lg:sticky lg:top-24">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand">
+            <p className="text-sm font-bold uppercase tracking-widest text-brand">
               How it works
             </p>
-            <h2 className="mt-2 text-3xl font-semibold leading-tight tracking-[-0.035em] text-ink sm:text-4xl">
+            <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ink">
               A clear loop from report to resolution.
             </h2>
-            <p className="mt-4 max-w-md text-sm leading-6 text-stone-600">
+            <p className="mt-5 max-w-md text-[1.1rem] text-stone-700 dark:text-slate-300/90">
               No lost emails, no mystery ticket numbers. Every report has a
               public status, an owner and a timestamp.
             </p>
-            <div className="mt-6 flex items-center gap-3 rounded-2xl border border-line bg-surface p-4">
+            <div className="mt-8 flex items-center gap-3 rounded-2xl border border-line bg-surface p-4">
               <div className="flex -space-x-2">
                 {["AM", "JR", "SK"].map((item) => (
                   <Avatar
@@ -409,21 +409,21 @@ export default function LandingPage() {
                   />
                 ))}
               </div>
-              <p className="text-xs leading-5 text-stone-500">
+              <p className="text-sm text-stone-700 dark:text-slate-300/90">
                 Built for citizens, administrators and field personnel —
                 everyone sees the same source of truth.
               </p>
             </div>
           </div>
 
-          <div className="grid gap-3">
+          <div className="grid gap-5">
             {steps.map((step, index) => (
               <div
                 key={step.title}
-                className="flex gap-5 rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6"
+                className="flex gap-5 rounded-2xl border border-line bg-surface p-5 shadow-sm"
               >
                 <div className="flex flex-col items-center">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-solid text-sm font-bold text-white">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-solid text-lg font-bold text-white">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {index < steps.length - 1 ? (
@@ -432,10 +432,10 @@ export default function LandingPage() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <step.icon className="h-4 w-4 text-brand" />
-                    <h3 className="font-bold text-ink">{step.title}</h3>
+                    <step.icon className="h-5 w-5 text-brand" />
+                    <h3 className="text-xl font-bold text-ink">{step.title}</h3>
                   </div>
-                  <p className="mt-1.5 text-sm leading-6 text-stone-500">
+                  <p className="mt-2 text-[1.05rem] text-stone-700 dark:text-slate-300/90">
                     {step.text}
                   </p>
                 </div>
