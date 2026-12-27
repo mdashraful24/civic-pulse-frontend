@@ -100,7 +100,7 @@ export default function LandingPage() {
     <main className="flex-1 overflow-x-hidden">
       <section className="relative overflow-x-hidden">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_80%_10%,#d8e9df_0,transparent_38%),radial-gradient(circle_at_10%_80%,#f6e2bf_0,transparent_35%)] dark:bg-[radial-gradient(circle_at_80%_10%,#123a2f_0,transparent_38%),radial-gradient(circle_at_10%_80%,#3a2d16_0,transparent_35%)]" />
-        <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 pb-14 pt-10 sm:gap-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:px-8">
+        <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-20 sm:gap-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:px-8">
           <div className="min-w-0">
             <div className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-surface/70 px-3 py-1 text-[1rem] font-semibold text-brand shadow-sm backdrop-blur">
               <Sparkles className="h-3.5 w-3.5" />
@@ -299,38 +299,40 @@ export default function LandingPage() {
       </section>
 
       <section id="categories" className="border-y border-line bg-surface/50">
-        <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand">
+              <p className="text-sm font-bold uppercase tracking-widest text-brand">
                 What can be reported
               </p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-[-0.035em] text-ink">
+              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-ink">
                 The everyday things that matter.
               </h2>
             </div>
             <Link
               href="/issues"
-              className="text-sm font-semibold text-brand hover:text-brand-dark"
+              className="text-[1rem] font-semibold text-brand hover:text-brand-dark"
             >
               Browse all reports →
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {CATEGORY_OPTIONS.map((category) => (
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+            {CATEGORY_OPTIONS.map((category, index) => (
               <Link
                 key={category.value}
                 href={`/issues?category=${category.value}`}
-                className="group rounded-2xl border border-line bg-surface p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/20 hover:shadow-md"
+                className={`group rounded-2xl border border-line bg-surface p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/20 hover:shadow-md lg:col-span-2 ${
+                  index === 3 ? "lg:col-start-2" : ""
+                }`}
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand transition group-hover:bg-brand-solid group-hover:text-white">
                   <CategoryIcon category={category.value} className="h-5 w-5" />
                 </span>
-                <p className="mt-4 text-sm font-bold text-ink">
+                <p className="mt-4 text-xl font-bold text-ink">
                   {category.label}
                 </p>
-                <p className="mt-1 text-xs leading-5 text-stone-500">
+                <p className="mt-3 text-[1.05rem] text-stone-700 dark:text-slate-300/90">
                   {category.description}
                 </p>
               </Link>
@@ -350,7 +352,7 @@ export default function LandingPage() {
                 Platform features
               </p>
               <h2 className="mt-2 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ink">
-                Everything a neighbourhood needs to move from complaint to fix.
+                Everything a neighborhood needs to move from complaint to fix.
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-6 text-stone-500">
