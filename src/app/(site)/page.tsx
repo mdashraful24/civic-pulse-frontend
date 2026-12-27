@@ -305,7 +305,7 @@ export default function LandingPage() {
               <p className="text-sm font-bold uppercase tracking-widest text-brand">
                 What can be reported
               </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-ink">
+              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink">
                 The everyday things that matter.
               </h2>
             </div>
@@ -351,7 +351,7 @@ export default function LandingPage() {
               <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand">
                 Platform features
               </p>
-              <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ink">
+              <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ink">
                 Everything a neighborhood needs to move from complaint to fix.
               </h2>
             </div>
@@ -391,7 +391,7 @@ export default function LandingPage() {
             <p className="text-sm font-bold uppercase tracking-widest text-brand">
               How it works
             </p>
-            <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ink">
+            <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ink">
               A clear loop from report to resolution.
             </h2>
             <p className="mt-5 max-w-md text-[1.1rem] text-stone-700 dark:text-slate-300/90">
@@ -452,7 +452,7 @@ export default function LandingPage() {
               <p className="text-sm font-bold uppercase tracking-widest text-brand">
                 Recently reported
               </p>
-              <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ink">
+              <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ink">
                 The pulse of the neighborhood.
               </h2>
             </div>
@@ -498,18 +498,18 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="mx-auto w-full max-w-7xl px-4 py-20">
         <div className="overflow-hidden rounded-[28px] bg-brand-solid px-6 py-10 text-white shadow-lg shadow-brand/20 sm:px-10 sm:py-12">
           <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-center">
             <div>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/70">
+              <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-white/80">
                 <ShieldCheck className="h-4 w-4" />
                 One shared civic record
               </div>
-              <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-[-0.035em] sm:text-4xl">
+              <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.035em]">
                 Your street. Your report. Your progress.
               </h2>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-white/70">
+              <p className="mt-3 max-w-xl text-[1.1rem] text-white/90">
                 Join residents, administrators and field teams using one simple
                 loop to make public spaces better.
               </p>
