@@ -175,6 +175,7 @@ export default function LoginPage() {
             placeholder="you@example.com"
             maxLength={254}
             disabled={pending !== null}
+            className="placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
           />
         </FormField>
 
@@ -192,14 +193,14 @@ export default function LoginPage() {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Your password"
-              className="pr-11"
+              className="placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 pr-11 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
               maxLength={128}
               disabled={pending !== null}
             />
             <button
               type="button"
               onClick={() => setShowPassword((current) => !current)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-stone-400 transition hover:bg-stone-100 hover:text-ink disabled:opacity-50"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-stone-500 transition hover:bg-stone-100 hover:text-ink disabled:opacity-50"
               aria-label={showPassword ? "Hide password" : "Show password"}
               disabled={pending !== null}
             >
@@ -215,14 +216,14 @@ export default function LoginPage() {
         <div className="-mt-1 flex justify-end">
           <Link
             href="/forgot-password"
-            className="text-xs font-semibold text-brand hover:text-brand-dark"
+            className="text-sm font-semibold text-brand hover:text-brand-dark"
           >
             Forgot your password?
           </Link>
         </div>
 
         {formError ? (
-          <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-700">
+          <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-red-700">
             {formError}
           </div>
         ) : null}
@@ -232,7 +233,7 @@ export default function LoginPage() {
           size="lg"
           loading={pending === "form"}
           disabled={pending !== null}
-          className="mt-1 w-full"
+          className="mt-3 w-full cursor-pointer"
         >
           {pending === "form" ? "Signing in…" : "Sign in"}
           {pending === "form" ? null : <ArrowRight className="h-4 w-4" />}

@@ -133,7 +133,7 @@ export default function RegisterPage() {
       title="Create your account."
       description="A verified CivicPulse account lets you report issues and follow their progress."
       footer={
-        <p className="text-center text-sm text-stone-500">
+        <p className="text-center text-sm text-slate-700 dark:text-slate-300">
           Already have an account?{" "}
           <Link
             href="/login"
@@ -146,7 +146,7 @@ export default function RegisterPage() {
     >
       <form className="grid gap-4" onSubmit={submit}>
         <div className="flex items-center gap-4 rounded-2xl border border-dashed border-line bg-surface/70 p-3.5">
-          <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand-soft text-brand">
+          <div className="relative flex h-22 w-22 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand-soft text-brand">
             {preview ? (
               <Image
                 src={preview}
@@ -160,11 +160,11 @@ export default function RegisterPage() {
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[13px] font-semibold text-ink">
+            <p className="text-[15px] font-semibold text-ink">
               Profile photo{" "}
-              <span className="font-normal text-stone-400">(optional)</span>
+              <span className="font-normal text-slate-700 dark:text-slate-300">(optional)</span>
             </p>
-            <p className="mt-0.5 text-[11px] leading-5 text-stone-500">
+            <p className="mt-0.5 text-[12px] leading-5 dark:text-slate-300">
               JPEG, PNG, WebP or GIF · max 5 MB
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -183,17 +183,17 @@ export default function RegisterPage() {
                 size="sm"
                 onClick={() => fileInputRef.current?.click()}
               >
-                <UploadCloud className="h-3.5 w-3.5" />
+                <UploadCloud className="h-4 w-4" />
                 {image ? "Replace" : "Upload"}
               </Button>
               {image ? (
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="danger"
                   size="sm"
                   onClick={() => handleFile(null)}
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <X className="h-4 w-4" />
                   Remove
                 </Button>
               ) : null}
@@ -217,9 +217,10 @@ export default function RegisterPage() {
             autoComplete="name"
             value={name}
             onChange={(event) => setName(event.target.value)}
-            placeholder="Ayesha Rahman"
+            placeholder="Your full name"
             maxLength={80}
             disabled={loading}
+            className="placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
           />
         </FormField>
 
@@ -238,13 +239,14 @@ export default function RegisterPage() {
             placeholder="you@example.com"
             maxLength={254}
             disabled={loading}
+            className="placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
           />
         </FormField>
 
         <FormField
           label="Password"
           htmlFor="password"
-          hint="8+ characters, 1 letter, 1 number"
+          hint="8+ characters, 1 letter, 1 number, 1 special char"
           error={errors.password}
           required
         >
@@ -256,14 +258,14 @@ export default function RegisterPage() {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Create a strong password"
-              className="pr-11"
+              className="pr-11 placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
               maxLength={128}
               disabled={loading}
             />
             <button
               type="button"
               onClick={() => setShowPassword((current) => !current)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-stone-400 transition hover:bg-stone-100 hover:text-ink disabled:opacity-50"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-stone-500 transition hover:bg-stone-100 hover:text-ink disabled:opacity-50"
               aria-label={showPassword ? "Hide password" : "Show password"}
               disabled={loading}
             >
@@ -291,6 +293,7 @@ export default function RegisterPage() {
             placeholder="Repeat your password"
             maxLength={128}
             disabled={loading}
+            className="placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
           />
         </FormField>
 
@@ -305,16 +308,16 @@ export default function RegisterPage() {
           size="lg"
           loading={loading}
           disabled={loading}
-          className="mt-1 w-full"
+          className="mt-3 w-full cursor-pointer"
         >
           {loading ? "Creating account…" : "Create account"}
           {loading ? null : <ArrowRight className="h-4 w-4" />}
         </Button>
       </form>
 
-      <div className="mt-5 flex items-start gap-2 rounded-xl bg-brand-soft/60 px-3.5 py-3">
+      <div className="mt-5 flex items-start gap-2 rounded-xl bg-brand-soft/60 px-3.5 py-2">
         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-        <p className="text-[11px] leading-5 text-stone-600">
+        <p className="text-[14px] leading-5 text-ink/85">
           Registration is completed with a 6-digit code sent to your email. No
           account is created until that code is verified.
         </p>

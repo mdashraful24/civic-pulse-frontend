@@ -70,7 +70,7 @@ export function FormField({
           <div className="flex items-baseline justify-between gap-3">
             <label
               htmlFor={controlId}
-              className="text-[13px] font-semibold text-ink/80"
+              className="text-[1rem] font-semibold text-ink/85"
             >
               {label}
               {required ? (
@@ -78,7 +78,7 @@ export function FormField({
               ) : null}
             </label>
             {hint ? (
-              <span id={hintId} className="text-[11px] text-stone-400">
+              <span id={hintId} className="text-[13px] text-ink/85">
                 {hint}
               </span>
             ) : null}
@@ -89,7 +89,7 @@ export function FormField({
           <p
             id={errorId}
             role="alert"
-            className="text-[12px] font-medium text-rose-600"
+            className="text-[14px] font-medium text-rose-600"
           >
             {error}
           </p>

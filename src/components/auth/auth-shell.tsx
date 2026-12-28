@@ -23,19 +23,19 @@ export function AuthShell({
 }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden overflow-hidden bg-brand-solid p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-14">
+      <aside className="relative hidden overflow-hidden bg-brand-solid p-10 text-white lg:flex lg:flex-col lg:justify-evenly xl:p-14">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(255,255,255,0.16),transparent_35%),radial-gradient(circle_at_85%_80%,rgba(240,178,74,0.24),transparent_40%)]" />
         <div className="relative">
           <Logo className="text-white [&_span:last-child]:text-white" />
-          <div className="mt-16 max-w-md">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">
+          <div className="mt-10 max-w-md">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-white/80 dark:text-white/90">
               <ShieldCheck className="h-3.5 w-3.5" />
               One shared civic record
             </div>
-            <h2 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.04em] xl:text-5xl">
+            <h2 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.04em]">
               A clearer way to fix what matters.
             </h2>
-            <p className="mt-4 text-sm leading-6 text-white/70">
+            <p className="mt-4 text-[1.1rem] leading-6 text-white/90">
               CivicPulse connects the people who notice a problem with the
               people who can solve it.
             </p>
@@ -43,7 +43,7 @@ export function AuthShell({
               {highlights.map((item) => (
                 <li
                   key={item}
-                  className="flex items-center gap-3 text-sm text-white/85"
+                  className="flex items-center gap-3 text-[1rem] text-white/85"
                 >
                   <CheckCircle2 className="h-4 w-4 text-accent" />
                   {item}
@@ -58,10 +58,10 @@ export function AuthShell({
               <MapPin className="h-5 w-5 text-accent" />
             </span>
             <div>
-              <p className="text-sm font-semibold">
+              <p className="text-[1.05rem] font-semibold">
                 “The streetlight was fixed in four days.”
               </p>
-              <p className="mt-1 text-xs leading-5 text-white/60">
+              <p className="text-[0.9rem] leading-5 text-white/80">
                 Every report has a public timeline, an owner and a timestamp. No
                 black holes.
               </p>
@@ -71,28 +71,28 @@ export function AuthShell({
       </aside>
 
       <main className="flex flex-col bg-paper">
-        <div className="flex items-center justify-between px-5 py-5 sm:px-8">
+        <div className="flex items-center justify-between p-4">
           <Logo className="lg:hidden" />
           <div className="ml-auto flex items-center gap-3">
             <ThemeToggle />
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 transition hover:text-brand"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-700 transition hover:text-brand"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Back to CivicPulse
+              Back to Home
             </Link>
           </div>
         </div>
-        <div className="flex flex-1 items-center justify-center px-5 pb-12 sm:px-8">
+        <div className="flex flex-1 items-center justify-center px-4 pb-12">
           <div className="w-full max-w-105">
             <h1 className="text-3xl font-semibold tracking-[-0.04em] text-ink">
               {title}
             </h1>
-            <p className="mt-2 text-sm leading-6">{description}</p>
+            <p className="mt-3 text-[1.05rem] dark:text-white/80">{description}</p>
             <div className="mt-7">{children}</div>
             {footer ? (
-              <div className="mt-6 border-t border-line pt-4">{footer}</div>
+              <div className="mt-4 border-t border-line pt-3">{footer}</div>
             ) : null}
           </div>
         </div>
