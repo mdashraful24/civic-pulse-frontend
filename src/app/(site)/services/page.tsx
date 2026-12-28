@@ -63,7 +63,7 @@ export default function ServicesPage() {
               <Sparkles className="h-3.5 w-3.5" />
               One connected workflow
             </div>
-            <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-[-0.05em] text-ink sm:text-6xl">
+            <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tighter text-ink sm:text-6xl">
               Everything needed to run a clear civic workflow.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-8 text-stone-600">
@@ -222,7 +222,7 @@ export default function ServicesPage() {
       <section className="border-t border-line bg-surface-muted">
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-6 px-4 py-14 sm:px-6 lg:px-8">
           <div>
-            <h2 className="text-2xl font-semibold tracking-[-0.025em] text-ink">
+            <h2 className="text-2xl font-semibold tracking-tight text-ink">
               Put the workflow to work.
             </h2>
             <p className="mt-2 text-sm text-stone-500">

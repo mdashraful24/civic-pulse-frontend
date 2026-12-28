@@ -45,7 +45,7 @@ export function HomeHowItWorks() {
                   <step.icon className="h-5 w-5 text-brand" />
                   <h3 className="text-xl font-bold text-ink">{step.title}</h3>
                 </div>
-                <p className="mt-2 text-[1.05rem] text-slate-700 dark:text-slate-300/90">{step.text}</p>
+                <p className="mt-1 text-[1rem] text-slate-700 dark:text-slate-300/90">{step.text}</p>
               </div>
             </div>
           ))}

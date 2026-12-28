@@ -35,7 +35,7 @@ export function HomeFeatures() {
                 <feature.icon className="h-5 w-5" />
               </span>
               <h3 className="mt-5 text-xl font-bold text-ink">{feature.title}</h3>
-              <p className="mt-3 text-[1.05rem] text-stone-700 dark:text-slate-300/90">{feature.text}</p>
+              <p className="mt-1 text-[1rem] text-stone-700 dark:text-slate-300/90">{feature.text}</p>
             </article>
           ))}
         </div>

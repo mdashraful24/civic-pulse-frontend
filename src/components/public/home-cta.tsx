@@ -16,7 +16,7 @@ export function HomeCta({ user }: { user: AuthUser | null }) {
             <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.035em]">
               Your street. Your report. Your progress.
             </h2>
-            <p className="mt-3 max-w-xl text-[1.1rem] text-white/90">
+            <p className="mt-2 max-w-xl text-[1rem] text-white/90">
               Join residents, administrators and field teams using one simple loop to make public spaces better.
             </p>
           </div>

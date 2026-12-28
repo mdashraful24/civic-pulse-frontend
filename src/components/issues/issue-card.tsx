@@ -61,11 +61,11 @@ export function IssueCard({
           <span className="h-1 w-1 rounded-full bg-slate-700 dark:bg-slate-300/90" />
           <span>{timeAgo(issue.createdAt)}</span>
         </div>
-        <h3 className="mt-5 line-clamp-2 text-[1.3rem] font-bold leading-snug tracking-tight text-ink transition group-hover:text-brand">
+        <h3 className="mt-5 line-clamp-2 text-[1.2rem] font-bold leading-snug tracking-tight text-ink transition group-hover:text-brand">
           {issue.title}
         </h3>
         {compact ? null : (
-          <p className="my-3 line-clamp-2 text-[1.05rem] text-slate-700 dark:text-slate-300/90">
+          <p className="my-3 line-clamp-2 text-[1rem] text-slate-700 dark:text-slate-300/90">
             {truncate(issue.description, 130)}
           </p>
         )}

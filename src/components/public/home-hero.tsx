@@ -103,7 +103,7 @@ export function HomeHero({
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-stone-600 dark:text-slate-300/80">
                   Live community pulse
                 </p>
-                <p className="mt-2 truncate text-sm font-semibold text-ink">
+                <p className="mt-1 truncate text-sm font-semibold text-ink">
                   This neighborhood, right now
                 </p>
               </div>
@@ -118,7 +118,7 @@ export function HomeHero({
               <HeroMetric label="Resolved" value={resolvedCount} accent />
             </div>
 
-            <div className="px-4 pt-4 sm:px-5 sm:pt-5">
+            <div className="px-4 pt-3 sm:px-5">
               <div className="flex items-center justify-between text-[0.85rem] text-stone-600 dark:text-slate-300/80">
                 <span className="font-semibold text-stone-600">Resolution rate</span>
                 <span className="font-bold text-brand">{progress}%</span>

@@ -33,7 +33,7 @@ export function HomeCategories() {
                 <CategoryIcon category={category.value} className="h-5 w-5" />
               </span>
               <p className="mt-5 text-xl font-bold text-ink">{category.label}</p>
-              <p className="mt-3 text-[1.05rem] text-stone-700 dark:text-slate-300/90">
+              <p className="mt-1 text-[1rem] text-stone-700 dark:text-slate-300/90">
                 {category.description}
               </p>
             </Link>
