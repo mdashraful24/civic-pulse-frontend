@@ -2,7 +2,6 @@ import {
   ArrowRight,
   ClipboardList,
   LayoutDashboard,
-  Search,
   Sparkles,
   Wrench,
 } from "lucide-react";
@@ -56,17 +55,20 @@ export const metadata = {
 export default function ServicesPage() {
   return (
     <main className="flex-1 overflow-x-hidden">
-      <section className="border-b border-line bg-surface">
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-8 lg:py-24">
+      {/* Services Overview */}
+      <section className="relative overflow-x-hidden border-b border-line">
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_80%_10%,#d8e9df_0,transparent_38%),radial-gradient(circle_at_10%_80%,#f6e2bf_0,transparent_35%)] dark:bg-[radial-gradient(circle_at_80%_10%,#123a2f_0,transparent_38%),radial-gradient(circle_at_10%_80%,#3a2d16_0,transparent_35%)]" />
+        <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 py-10 md:py-14 lg:py-20 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:gap-16">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-accent/20 px-3 py-1.5 text-xs font-bold text-accent-ink">
+            <div className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-surface/70 px-3 py-1 text-[1rem] font-semibold text-brand shadow-sm backdrop-blur">
               <Sparkles className="h-3.5 w-3.5" />
               One connected workflow
             </div>
-            <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tighter text-ink sm:text-6xl">
-              Everything needed to run a clear civic workflow.
+            <h1 className="mt-7 max-w-2xl text-5xl font-semibold leading-[1.05] tracking-[-0.04em] text-ink md:text-6xl">
+              Everything needed to run a{" "}
+              <span className="text-brand">clear civic workflow.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-8 text-stone-600">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone-700 dark:text-slate-300/90 md:text-xl">
               Reporting, triage, assignment and public updates live together —
               so every issue has an owner, a visible status and a recorded
               outcome.
@@ -78,164 +80,173 @@ export default function ServicesPage() {
               </Link>
               <Link
                 href="/issues"
-                className={buttonStyles({ variant: "outline", size: "lg" })}
+                className={buttonStyles({
+                  variant: "outline",
+                  size: "lg",
+                })}
               >
                 View public reports
               </Link>
             </div>
           </div>
 
-          <div className="relative">
-            <div className="absolute -left-4 -top-4 h-24 w-24 rounded-full bg-brand-soft" />
-            <div className="relative rounded-[28px] border border-line bg-surface-muted p-4 shadow-xl shadow-ink/5 sm:p-6">
-              <div className="flex items-center justify-between border-b border-line pb-4">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-stone-500">
-                    Live workflow
-                  </p>
-                  <p className="mt-1 font-semibold text-ink">Issue #CP-2048</p>
-                </div>
-                <span className="rounded-full bg-brand-soft px-3 py-1 text-xs font-bold text-brand">
-                  In progress
-                </span>
+          <div className="rounded-[28px] bg-surface p-5 text-ink shadow-2xl shadow-black/20 sm:p-7">
+            <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">
+                  A report, at a glance
+                </p>
+                <h2 className="mt-2 text-xl font-bold">
+                  One issue. A clear path.
+                </h2>
               </div>
-              <div className="mt-5 grid gap-3">
-                {loop.map(([title, text], index) => (
-                  <div
-                    key={title}
-                    className="flex items-start gap-3 rounded-2xl bg-surface p-4"
+              <span className="shrink-0 rounded-full bg-brand-soft px-3 py-1.5 text-xs font-bold text-brand">
+                Public record
+              </span>
+            </div>
+            <div className="mt-4 grid gap-3">
+              {loop.map(([title, text], index) => (
+                <div
+                  key={title}
+                  className="flex items-start gap-4 rounded-2xl bg-surface-muted p-4"
+                >
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-bold ${
+                      index === 0
+                        ? "bg-brand-solid text-white"
+                        : "bg-brand-soft text-brand"
+                    }`}
                   >
-                    <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                        index < 2
-                          ? "bg-brand-solid text-accent"
-                          : "bg-surface-strong text-stone-500"
-                      }`}
-                    >
-                      {index + 1}
-                    </span>
-                    <div>
-                      <p className="text-sm font-bold text-ink">{title}</p>
-                      <p className="mt-0.5 text-xs leading-5 text-stone-500">
-                        {text}
-                      </p>
-                    </div>
+                    0{index + 1}
+                  </span>
+                  <div>
+                    <p className="text-xl font-semibold text-ink">{title}</p>
+                    <p className="mt-1 text-[1.05rem] text-slate-700 dark:text-slate-300/90">
+                      {text}
+                    </p>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
+      {/* Service Details */}
       <section id="service-details" className="bg-paper">
-        <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-16 lg:px-8 lg:py-24">
-          <div id="service-index" className="lg:sticky lg:top-24 lg:self-start">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
-              Who it helps
+        <div className="mx-auto w-full max-w-7xl px-4 py-10 md:py-14 lg:py-20">
+          <div id="service-index" className="max-w-2xl">
+            <p className="text-sm font-bold uppercase tracking-widest text-brand">
+              Built around the people doing the work
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-ink">
-              Three views, one loop.
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+              A better view for every team.
             </h2>
-            <nav className="mt-6 grid gap-2">
-              {serviceGroups.map((group) => (
-                <a
-                  key={group.id}
-                  href={`#${group.id}`}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-stone-600 transition hover:bg-ink/5 hover:text-ink"
-                >
-                  {group.label}
-                </a>
-              ))}
-            </nav>
+            <p className="mt-4 text-[1.05rem] leading-relaxed text-stone-700 dark:text-slate-300/90">
+              Each person gets the tools and context they need, while every
+              update stays connected to the same public record.
+            </p>
           </div>
 
-          <div className="grid gap-4">
-            {serviceGroups.map((group) => (
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {serviceGroups.map((group, index) => (
               <article
                 key={group.id}
                 id={group.id}
-                className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-8"
+                className="scroll-mt-24 group flex h-full flex-col rounded-3xl border border-line bg-surface p-6 shadow-sm transition hover:-translate-y-1 hover:border-brand/30 hover:shadow-lg sm:p-7"
               >
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand">
-                      <group.icon className="h-5 w-5" />
-                    </span>
-                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-stone-500">
-                      {group.label}
-                    </p>
-                  </div>
-                  <h3 className="text-2xl font-semibold tracking-[-0.03em] text-ink">
-                    {group.title}
-                  </h3>
+                <div className="flex items-center justify-between">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand transition group-hover:bg-brand-solid group-hover:text-white">
+                    <group.icon className="h-5 w-5" />
+                  </span>
+                  <span className="font-bold tracking-widest text-brand">
+                    0{index + 1}
+                  </span>
                 </div>
-                <p className="mt-5 max-w-3xl text-sm leading-7 text-stone-600">
+                <p className="mt-6 text-sm font-bold uppercase tracking-widest text-brand">
+                  {group.label}
+                </p>
+                <h3 className="mt-2 text-2xl font-semibold tracking-tight text-ink">
+                  {group.title}
+                </h3>
+                <p className="mt-3 flex-1 text-[1.05rem] leading-relaxed text-stone-700 dark:text-slate-300/90">
                   {group.text}
                 </p>
-                <div className="mt-6 flex flex-wrap gap-2">
+                <ul className="mt-6 flex flex-wrap gap-2">
                   {group.points.map((point) => (
-                    <span
+                    <li
                       key={point}
-                      className="rounded-full border border-line bg-surface-muted px-3 py-1.5 text-xs font-semibold text-stone-600"
+                      className="rounded-full bg-surface-muted px-3 py-1.5 text-xs font-semibold text-stone-700 dark:text-slate-300/90"
                     >
                       {point}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-surface-strong text-ink">
-        <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+      {/* Service Details */}
+      <section className="border-y border-line bg-surface-muted/60">
+        <div className="mx-auto w-full max-w-7xl px-4 py-10 md:py-14 lg:py-20">
+          <div className="grid gap-4 md:grid-cols-[1fr_0.7fr] md:items-end">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
+              <p className="text-sm font-bold uppercase tracking-widest text-brand">
                 One shared system
               </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em]">
-                Four visible steps. No lost updates.
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+                Four steps. Nothing lost.
               </h2>
             </div>
-            <Search className="h-8 w-8 text-ink/30" />
+            <p className="text-[1.05rem] leading-relaxed text-stone-700 dark:text-slate-300/90">
+              The same report moves from neighborhood to resolution, keeping
+              progress easy to follow at every stage.
+            </p>
           </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {loop.map(([title, text], index) => (
-              <div
+              <article
                 key={title}
-                className="rounded-2xl border border-line bg-surface/70 p-5"
+                className="group rounded-2xl border border-line bg-surface p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lg hover:shadow-black/5 motion-reduce:transform-none motion-reduce:transition-none"
               >
-                <span className="text-xs font-bold tracking-[0.2em] text-accent">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-soft font-bold text-brand transition-colors group-hover:bg-brand-solid group-hover:text-white motion-reduce:transition-none">
                   0{index + 1}
                 </span>
-                <p className="mt-4 text-lg font-semibold">{title}</p>
-                <p className="mt-2 text-sm leading-6 text-ink/60">{text}</p>
-              </div>
+                <h3 className="mt-5 text-xl font-bold text-ink transition-colors group-hover:text-brand motion-reduce:transition-none">
+                  {title}
+                </h3>
+                <p className="mt-2 text-[1.05rem] leading-relaxed text-stone-700 dark:text-slate-300/90">
+                  {text}
+                </p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-t border-line bg-surface-muted">
-        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-6 px-4 py-14 sm:px-6 lg:px-8">
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight text-ink">
-              Put the workflow to work.
-            </h2>
-            <p className="mt-2 text-sm text-stone-500">
-              Create an account and submit your first report in under a minute.
-            </p>
+      {/* Call to Action */}
+      <section className="bg-surface-strong">
+        <div className="mx-auto w-full max-w-7xl px-4 py-10 md:py-14 lg:py-20">
+          <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-line bg-surface px-6 py-8 shadow-sm sm:px-10">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-widest text-brand">
+                Ready to get started?
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink">
+                Put the workflow to work.
+              </h2>
+              <p className="mt-2 text-[1.05rem] text-stone-700 dark:text-slate-300/90">
+                Create an account and submit your first report in under a
+                minute.
+              </p>
+            </div>
+            <Link href="/register" className={buttonStyles({ size: "lg" })}>
+              Create an account
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <Link
-            href="/register"
-            className={buttonStyles({ variant: "outline", size: "lg" })}
-          >
-            Create an account
-            <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
       </section>
     </main>
