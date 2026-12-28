@@ -47,7 +47,7 @@ export function Pagination({
         )}
       >
         <p className="text-sm text-stone-500">
-          {formatNumber(total)} {summaryLabel ?? ""}
+          {/* {formatNumber(total)} {summaryLabel ?? ""} */}
           {summaryLabel && total === 1 ? "" : summaryLabel ? "s" : ""}
         </p>
       </div>

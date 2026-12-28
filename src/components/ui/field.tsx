@@ -70,7 +70,7 @@ export function FormField({
           <div className="flex items-baseline justify-between gap-3">
             <label
               htmlFor={controlId}
-              className="text-[1rem] font-semibold text-ink/85"
+              className="text-[1rem] font-semibold text-ink/85 pb-1"
             >
               {label}
               {required ? (

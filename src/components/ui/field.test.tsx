@@ -43,7 +43,7 @@ describe("FormField", () => {
       </FormField>,
     );
 
-    expect(screen.getByRole("button", { name: "Status" })).toHaveAttribute(
+    expect(screen.getByRole("combobox", { name: "Status" })).toHaveAttribute(
       "aria-haspopup",
       "listbox",
     );

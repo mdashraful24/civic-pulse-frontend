@@ -1,7 +1,7 @@
 "use client";
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { FilterX, Inbox, Search, SlidersHorizontal } from "lucide-react";
+import { FilterX, Inbox, Search, SlidersHorizontal, Sparkles } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { IssueCard } from "@/components/issues/issue-card";
@@ -28,7 +28,7 @@ import type {
   IssueStatus,
 } from "@/lib/types";
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 12;
 
 export function IssueBrowser() {
   const router = useRouter();
@@ -151,31 +151,32 @@ export function IssueBrowser() {
   return (
     <main className="flex-1">
       <section className="relative overflow-hidden border-b border-line bg-[radial-gradient(circle_at_82%_20%,#d8e9df_0,transparent_34%),radial-gradient(circle_at_8%_90%,#f7e3bf_0,transparent_32%)] dark:bg-[radial-gradient(circle_at_82%_20%,#123a2f_0,transparent_34%),radial-gradient(circle_at_8%_90%,#3a2d16_0,transparent_32%)]">
-        <div className="mx-auto w-full max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:px-8 lg:pb-20 lg:pt-16">
-          <p className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-surface/70 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-brand">
+        <div className="mx-auto w-full max-w-7xl px-4 py-10 md:py-14 lg:py-20">
+          <div className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-surface/70 px-3 py-1 text-[1rem] font-semibold text-brand shadow-sm backdrop-blur">
+            <Sparkles className="h-3.5 w-3.5" />
             Public issue map
-          </p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-ink sm:text-5xl">
-            What’s happening in your neighbourhood?
+          </div>
+          <h1 className="mt-6 max-w-3xl text-5xl md:text-6xl font-semibold tracking-[-0.03em] text-ink">
+            What’s happening in your neighborhood?
           </h1>
-          <p className="mt-4 max-w-2xl text-[15px] leading-7 text-stone-600">
+          <p className="mt-6 max-w-4xl text-lg md:text-xl leading-relaxed dark:text-slate-300/90">
             Browse reports from across the community. Search by keyword, narrow
             down by category and follow each issue from report to resolution.
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-4 text-sm text-stone-600">
+          <div className="mt-5 flex flex-wrap items-center gap-4 text-slate-700 dark:text-slate-300/90">
             <span className="inline-flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-brand" />
               {query.isLoading
                 ? "Loading reports…"
                 : `${formatNumber(meta?.total ?? 0)} total reports`}
             </span>
-            <span className="text-stone-300">•</span>
+            <span className="text-slate-700 dark:text-slate-300/90">•</span>
             <span>Updated in real time</span>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto -mt-10 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto -mt-10 w-full max-w-7xl px-4">
         <div className="relative z-10 rounded-2xl border border-line bg-surface p-4 shadow-lg shadow-black/5 sm:p-5">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[3fr_1fr_1fr_1fr_auto] lg:items-end">
             <FormField
@@ -191,7 +192,7 @@ export function IssueBrowser() {
                     setPage(1);
                   }}
                   placeholder="Title, description or location…"
-                  className="pl-10"
+                  className="pl-10 placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 pr-11 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
                   maxLength={120}
                 />
               </div>
@@ -236,7 +237,7 @@ export function IssueBrowser() {
               disabled={!hasFilters}
               title="Reset filters"
               aria-label="Reset filters"
-              className="cursor-pointer"
+              className="hidden lg:block cursor-pointer"
             >
               <FilterX className="h-4 w-4" />
             </Button>
@@ -244,7 +245,7 @@ export function IssueBrowser() {
         </div>
       </div>
 
-      <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="mx-auto w-full max-w-7xl px-4 py-10">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-sm text-stone-500">
             <SlidersHorizontal className="h-4 w-4" />
@@ -292,7 +293,7 @@ export function IssueBrowser() {
           </div>
         ) : query.isLoading ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[0, 1, 2, 3, 4, 5].map((item) => (
+            {[0, 1, 2].map((item) => (
               <Skeleton key={item} className="h-90 rounded-2xl" />
             ))}
           </div>
