@@ -59,7 +59,7 @@ export function HomeHero({
             </span>
           </h1>
 
-          <p className="pt-8 text-lg leading-relaxed md:pt-12 md:text-xl dark:text-slate-300/90">
+          <p className="pt-10 text-lg md:text-xl leading-relaxed dark:text-slate-300/90">
             CivicPulse turns everyday neighborhood problems into visible,
             trackable work. Report a pothole, a dark street or a blocked drain
             — then watch the progress happen in public.
@@ -98,14 +98,14 @@ export function HomeHero({
         <div className="relative min-w-0">
           <div className="absolute -inset-2 -z-10 rounded-4xl border border-brand/10 bg-brand/5 drop-shadow sm:-inset-4" />
           <div className="overflow-hidden rounded-[22px] border border-line bg-surface shadow-2xl shadow-black/20 sm:rounded-[28px]">
-            <div className="flex items-start justify-between border-b border-line bg-surface-muted px-4 py-3 sm:px-5 sm:py-4">
+            <div className="flex items-center justify-between border-b border-line bg-surface-muted px-4 py-3 sm:px-5 sm:py-4">
               <div className="min-w-0">
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-stone-600 dark:text-slate-300/80">
                   Live community pulse
                 </p>
-                <p className="mt-1 truncate text-sm font-semibold text-ink">
+                {/* <p className="mt-1 truncate text-sm font-semibold text-ink">
                   This neighborhood, right now
-                </p>
+                </p> */}
               </div>
               <span className="ml-3 flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200 sm:px-2.5 sm:py-1 sm:text-[11px]">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
@@ -169,7 +169,7 @@ export function HomeHero({
                   </Link>
                 ))
               ) : (
-                <div className="rounded-xl bg-stone-50 px-3 py-5 text-center text-sm text-stone-600 dark:text-slate-300/80 sm:px-4 sm:py-6">
+                <div className="rounded-xl bg-stone-50 px-3 py-5 text-center text-[0.9rem] text-stone-700 dark:text-slate-300/80 sm:px-4 sm:py-6">
                   No reports yet. Be the first to put your neighborhood on the map.
                 </div>
               )}

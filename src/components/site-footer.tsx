@@ -85,7 +85,7 @@ export async function SiteFooter() {
       </div>
 
       {/* Footer Copyright */}
-      <div className="mx-auto flex w-full max-w-7xl border-t border-line/70 flex-col gap-2 px-4 py-5 text-sm text-slate-600 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 text-center lg:text-left">
+      <div className="mx-auto flex w-full max-w-7xl border-t border-line/70 flex-col gap-2 px-4 py-5 text-sm text-slate-600 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between text-center lg:text-left">
         <p>
           &copy; {currentYear} CivicPulse. Built for better neighborhoods.
         </p>

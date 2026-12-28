@@ -117,9 +117,11 @@ html.dark {
   --color-lime-700: #c4e88a;
 }
 
-* {
-  border-color: var(--color-line);
-  -webkit-tap-highlight-color: transparent;
+@layer base {
+  * {
+    border-color: var(--color-line);
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 html {
