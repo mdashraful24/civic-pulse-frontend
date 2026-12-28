@@ -13,7 +13,7 @@ export function HomeHowItWorks() {
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
         <div className="lg:sticky lg:top-24">
           <p className="text-sm font-bold uppercase tracking-widest text-brand">How it works</p>
-          <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ink">
+          <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ink">
             A clear loop from report to resolution.
           </h2>
           <p className="mt-5 max-w-md text-[1.1rem] text-stone-700 dark:text-slate-300/90">
@@ -31,14 +31,14 @@ export function HomeHowItWorks() {
           </div>
         </div>
 
-        <div className="grid gap-6">
+        <div className="grid gap-4">
           {steps.map((step, index) => (
             <div key={step.title} className="flex gap-5 rounded-2xl border border-line bg-surface p-5 shadow-sm">
               <div className="flex flex-col items-center">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-solid text-lg font-bold text-white">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                {index < steps.length - 1 ? <span className="mt-2 h-full w-px bg-line" /> : null}
+                {index <= steps.length - 1 ? <span className="mt-2 h-full w-px bg-line" /> : null}
               </div>
               <div>
                 <div className="flex items-center gap-2">

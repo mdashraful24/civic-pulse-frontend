@@ -11,7 +11,7 @@ export function HomeCategories() {
             <p className="text-sm font-bold uppercase tracking-widest text-brand">
               What can be reported
             </p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink">
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-ink">
               The everyday things that matter.
             </h2>
           </div>

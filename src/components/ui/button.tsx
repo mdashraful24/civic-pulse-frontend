@@ -9,7 +9,7 @@ export type ButtonVariant =
   | "ghost"
   | "danger"
   | "soft";
-export type ButtonSize = "sm" | "md" | "lg" | "icon";
+export type ButtonSize = "xs" | "sm" | "md" | "lg" | "icon";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
@@ -25,6 +25,7 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
+  xs: "h-9 rounded-lg px-3 text-[1rem]",
   sm: "h-9 rounded-lg px-3 text-[13px]",
   md: "h-11 rounded-xl px-5 text-sm",
   lg: "h-12 rounded-xl px-6 text-[15px]",

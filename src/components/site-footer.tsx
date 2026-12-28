@@ -15,7 +15,7 @@ export async function SiteFooter() {
         {/* Footer Logo and Description */}
         <div className="lg:col-span-2 text-center lg:text-left">
           <Logo />
-          <p className="mt-4 max-w-md mx-auto text-[0.95rem] text-slate-700 dark:text-slate-300/90">
+          <p className="mt-4 text-[1rem] text-slate-700 dark:text-slate-300/90">
             A shared map of the things that need fixing in our neighborhoods —
             reported by residents, resolved in public.
           </p>
@@ -27,7 +27,7 @@ export async function SiteFooter() {
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-slate-700 dark:text-slate-300">
               Explore
             </p>
-            <ul className="mt-4 grid gap-2.5 text-sm text-slate-700 dark:text-slate-300/90">
+            <ul className="mt-4 grid gap-2.5 text-[0.9rem] text-slate-700 dark:text-slate-300/90">
               <li>
                 <Link className="hover:text-brand" href="/issues">
                   Browse issues
@@ -49,7 +49,7 @@ export async function SiteFooter() {
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-slate-700 dark:text-slate-300">
               For teams
             </p>
-            <ul className="mt-4 grid gap-2.5 text-sm text-slate-700 dark:text-slate-300/90">
+            <ul className="mt-4 grid gap-2.5 text-[0.9rem] text-slate-700 dark:text-slate-300/90">
               <li>
                 <Link className="hover:text-brand" href="/dashboard">
                   Staff dashboard
@@ -71,7 +71,7 @@ export async function SiteFooter() {
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-slate-700 dark:text-slate-300">
               Legal
             </p>
-            <ul className="mt-4 grid gap-2.5 text-sm text-slate-700 dark:text-slate-300/90">
+            <ul className="mt-4 grid gap-2.5 text-[0.9rem] text-slate-700 dark:text-slate-300/90">
               {LEGAL_PAGES.map((page) => (
                 <li key={page.href}>
                   <Link className="hover:text-brand" href={page.href}>

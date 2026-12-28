@@ -20,7 +20,7 @@ export function HomeRecentIssues({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-sm font-bold uppercase tracking-widest text-brand">Recently reported</p>
-            <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ink">
+            <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ink">
               The pulse of the neighborhood.
             </h2>
           </div>

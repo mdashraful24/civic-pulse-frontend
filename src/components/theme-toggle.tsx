@@ -61,9 +61,9 @@ export function ThemeToggle({ className }: { className?: string }) {
         aria-haspopup="menu"
         aria-expanded={open}
         title="Change theme"
-        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface text-stone-600 transition hover:border-brand/30 hover:text-ink"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-stone-600 transition hover:border-brand/30 hover:text-ink"
       >
-        <CurrentIcon className="h-4 w-4" />
+        <CurrentIcon className="h-5.5 w-5.5" />
       </button>
 
       {open ? (
@@ -85,7 +85,7 @@ export function ThemeToggle({ className }: { className?: string }) {
                   setOpen(false);
                 }}
                 className={cn(
-                  "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-semibold transition",
+                  "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm font-semibold transition",
                   active
                     ? "bg-brand-soft text-brand"
                     : "text-stone-600 hover:bg-ink/5 hover:text-ink",
@@ -93,7 +93,7 @@ export function ThemeToggle({ className }: { className?: string }) {
               >
                 <Icon className="h-4 w-4" />
                 <span className="flex-1">{option.label}</span>
-                {active ? <Check className="h-3.5 w-3.5" /> : null}
+                {active ? <Check className="h-4 w-4" /> : null}
               </button>
             );
           })}

@@ -16,7 +16,7 @@ export function HomeFeatures() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand">Platform features</p>
-            <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ink">
+            <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ink">
               Everything a neighborhood needs to move from complaint to fix.
             </h2>
           </div>
