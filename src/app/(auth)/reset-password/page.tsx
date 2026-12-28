@@ -106,6 +106,7 @@ export default function ResetPasswordPage() {
             placeholder="you@example.com"
             maxLength={254}
             disabled={pending}
+            className="placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
           />
         </FormField>
 
@@ -122,6 +123,7 @@ export default function ResetPasswordPage() {
             placeholder="000000"
             maxLength={6}
             disabled={pending}
+            className="placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
           />
         </FormField>
 
@@ -139,14 +141,14 @@ export default function ResetPasswordPage() {
               value={newPassword}
               onChange={(event) => setNewPassword(event.target.value)}
               placeholder="At least 8 characters"
-              className="pr-11"
               maxLength={128}
               disabled={pending}
+              className="pr-11 placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
             />
             <button
               type="button"
               onClick={() => setShowPassword((current) => !current)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-stone-400 transition hover:bg-stone-100 hover:text-ink disabled:opacity-50"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-stone-500 transition hover:bg-stone-100 hover:text-ink disabled:opacity-50"
               aria-label={showPassword ? "Hide password" : "Show password"}
               disabled={pending}
             >
@@ -174,6 +176,7 @@ export default function ResetPasswordPage() {
             placeholder="Repeat your new password"
             maxLength={128}
             disabled={pending}
+            className="placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
           />
         </FormField>
 

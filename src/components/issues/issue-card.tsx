@@ -65,7 +65,7 @@ export function IssueCard({
           {issue.title}
         </h3>
         {compact ? null : (
-          <p className="my-3 line-clamp-2 text-[1rem] text-slate-700 dark:text-slate-300/90">
+          <p className="mt-2 mb-3 line-clamp-2 text-[1rem] text-slate-700 dark:text-slate-300/90">
             {truncate(issue.description, 130)}
           </p>
         )}
