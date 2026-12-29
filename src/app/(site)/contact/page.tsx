@@ -147,7 +147,7 @@ export default function ContactPage() {
               Three questions we can answer faster.
             </h2>
 
-            <div className="mt-8 grid gap-4">
+            <div className="mt-8 grid gap-5.5">
               {topics.map(([title, text], index) => (
                 <div
                   key={title}
