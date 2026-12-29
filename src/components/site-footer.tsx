@@ -15,7 +15,7 @@ export async function SiteFooter() {
         {/* Footer Logo and Description */}
         <div className="lg:col-span-2 text-center lg:text-left">
           <Logo />
-          <p className="mt-4 text-[0.95rem] text-slate-700 dark:text-slate-300/90">
+          <p className="mt-4 max-w-lg mx-auto text-[0.95rem] text-slate-700 dark:text-slate-300/90">
             A shared map of the things that need fixing in our neighborhoods —
             reported by residents, resolved in public.
           </p>
