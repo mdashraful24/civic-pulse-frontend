@@ -15,7 +15,7 @@ export function HomeRecentIssues({
   user: AuthUser | null;
 }) {
   return (
-    <section className="border-t border-line bg-surface-muted">
+    <section className="border-y border-line bg-surface-muted">
       <div className="mx-auto w-full max-w-7xl px-4 py-10 md:py-14 lg:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>

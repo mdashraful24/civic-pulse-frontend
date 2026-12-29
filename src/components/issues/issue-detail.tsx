@@ -66,10 +66,10 @@ export function IssueDetail({ issueId }: { issueId: string }) {
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
           <div className="space-y-4">
             <Skeleton className="h-12 w-3/4" />
-            <Skeleton className="h-[360px] rounded-2xl" />
+            <Skeleton className="h-90 rounded-2xl" />
             <Skeleton className="h-32 rounded-2xl" />
           </div>
-          <Skeleton className="h-[420px] rounded-2xl" />
+          <Skeleton className="h-105 rounded-2xl" />
         </div>
       </main>
     );
@@ -113,7 +113,7 @@ export function IssueDetail({ issueId }: { issueId: string }) {
               Back to issues
             </Link>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" onClick={copyLink}>
+              <Button variant="outline" size="sm" onClick={copyLink} className="cursor-pointer">
                 <Copy className="h-3.5 w-3.5" />
                 Copy link
               </Button>
@@ -132,21 +132,21 @@ export function IssueDetail({ issueId }: { issueId: string }) {
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <StatusBadge status={issue.status} />
             <PriorityBadge priority={issue.priority} />
-            <Badge className="bg-surface text-stone-600 ring-line">
+            <Badge className="bg-surface text-slate-600 dark:text-slate-300 ring-line">
               <CategoryTile
                 category={issue.category}
                 className="h-4 w-4 bg-transparent p-0 text-current"
               />
               {categoryLabels[issue.category]}
             </Badge>
-            <span className="text-xs text-stone-500">
+            <span className="text-[0.8rem] text-slate-600 dark:text-slate-300">
               Reported {timeAgo(issue.createdAt)}
             </span>
           </div>
-          <h1 className="mt-3 max-w-4xl text-3xl font-semibold leading-tight tracking-[-0.04em] text-ink sm:text-4xl">
+          <h1 className="mt-4 text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-ink">
             {issue.title}
           </h1>
-          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-stone-500">
+          <div className="mt-5 flex flex-wrap items-center gap-5 text-[1.1rem] dark:text-slate-300">
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="h-4 w-4 text-brand" />
               {issue.location}
@@ -166,7 +166,7 @@ export function IssueDetail({ issueId }: { issueId: string }) {
       <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1.4fr_0.8fr] lg:px-8 lg:py-10">
         <div className="space-y-5">
           {issue.imageUrl ? (
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-stone-100 shadow-sm">
+            <div className="relative aspect-16/10 overflow-hidden rounded-2xl border border-line bg-stone-100 shadow-sm">
               <Image
                 src={issue.imageUrl}
                 alt={issue.title}
@@ -177,7 +177,7 @@ export function IssueDetail({ issueId }: { issueId: string }) {
               />
             </div>
           ) : (
-            <div className="flex aspect-[16/8] flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-surface text-center">
+            <div className="flex aspect-16/8 flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-surface text-center">
               <CategoryTile category={issue.category} className="h-14 w-14" />
               <p className="mt-3 text-sm font-semibold text-stone-600">
                 No photo was attached to this report.
@@ -188,11 +188,11 @@ export function IssueDetail({ issueId }: { issueId: string }) {
           <section className="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6">
             <div className="flex items-center gap-2">
               <PencilRuler className="h-4 w-4 text-brand" />
-              <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-stone-500">
+              <h2 className="text-sm font-bold uppercase tracking-widest text-brand">
                 What was reported
               </h2>
             </div>
-            <p className="mt-4 whitespace-pre-wrap text-[15px] leading-7 text-stone-700">
+            <p className="mt-2 whitespace-pre-wrap text-[1.05rem] leading-relaxed text-stone-700 dark:text-slate-300/90">
               {issue.description}
             </p>
           </section>
@@ -203,11 +203,11 @@ export function IssueDetail({ issueId }: { issueId: string }) {
             <section className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 sm:p-6">
               <div className="flex items-center gap-2 text-emerald-800">
                 <CheckCircle2 className="h-4 w-4" />
-                <h2 className="text-sm font-bold uppercase tracking-[0.12em]">
+                <h2 className="text-sm font-bold uppercase tracking-widest">
                   Resolution note
                 </h2>
               </div>
-              <p className="mt-3 text-[15px] leading-7 text-emerald-900/80">
+              <p className="mt-3 text-[1.05rem] leading-relaxed text-emerald-900/80">
                 {issue.resolutionNote}
               </p>
               {issue.resolvedAt ? (
@@ -222,12 +222,12 @@ export function IssueDetail({ issueId }: { issueId: string }) {
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <History className="h-4 w-4 text-brand" />
-                <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-stone-500">
+                <h2 className="text-sm font-bold uppercase tracking-widest text-brand">
                   Public timeline
                 </h2>
               </div>
               {historyQuery.isFetching ? (
-                <span className="text-[11px] text-stone-400">Refreshing…</span>
+                <span className="text-sm text-slate-700 dark:text-slate-300">Refreshing…</span>
               ) : null}
             </div>
 
@@ -249,7 +249,7 @@ export function IssueDetail({ issueId }: { issueId: string }) {
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
-            <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-stone-500">
+            <h2 className="text-sm font-bold uppercase tracking-widest text-brand">
               Issue details
             </h2>
             <dl className="mt-4 divide-y divide-line/70">
@@ -289,7 +289,7 @@ export function IssueDetail({ issueId }: { issueId: string }) {
           </div>
 
           <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
-            <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-stone-500">
+            <h2 className="text-sm font-bold uppercase tracking-widest text-brand">
               People
             </h2>
             <div className="mt-4 space-y-4">
@@ -310,10 +310,10 @@ export function IssueDetail({ issueId }: { issueId: string }) {
                     <Clock3 className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-600/80 dark:text-slate-300/80">
                       Assigned to
                     </p>
-                    <p className="text-sm font-medium text-stone-600">
+                      <p className="text-sm font-medium text-ink">
                       Awaiting assignment
                     </p>
                   </div>
@@ -325,16 +325,16 @@ export function IssueDetail({ issueId }: { issueId: string }) {
           <div className="rounded-2xl border border-brand/15 bg-brand-soft/60 p-5">
             <div className="flex items-center gap-2 text-brand">
               <Share2 className="h-4 w-4" />
-              <p className="text-sm font-bold">Keep the conversation going</p>
+              <p className="text-[0.95rem] font-bold">Keep the conversation going</p>
             </div>
-            <p className="mt-2 text-xs leading-5 text-stone-600">
-              Share this report with a neighbour so more people can follow the
+            <p className="mt-2 text-[0.85rem] leading-5 text-slate-700 dark:text-slate-300">
+              Share this report with a neighbor so more people can follow the
               progress.
             </p>
             <Button
               variant="outline"
               size="sm"
-              className="mt-3 bg-surface"
+              className="mt-3 bg-surface cursor-pointer"
               onClick={copyLink}
             >
               <Copy className="h-3.5 w-3.5" />
@@ -350,7 +350,7 @@ export function IssueDetail({ issueId }: { issueId: string }) {
 function InfoRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
-      <dt className="text-xs font-medium text-stone-500">{label}</dt>
+      <dt className="text-xs font-medium text-slate-700 dark:text-slate-300">{label}</dt>
       <dd className="min-w-0">{value}</dd>
     </div>
   );
@@ -369,7 +369,7 @@ function PersonRow({
     <div className="flex items-center gap-3 rounded-xl bg-stone-50 p-3">
       <Avatar name={name} src={imageUrl} size="sm" />
       <div className="min-w-0">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-600/80 dark:text-slate-300/80">
           {label}
         </p>
         <p className="truncate text-sm font-medium text-ink">{name}</p>
@@ -384,7 +384,7 @@ function Timeline({ history }: { history: IssueHistoryEntry[] }) {
       {history.map((entry, index) => (
         <li key={entry.id} className="relative flex gap-4 pb-6 last:pb-0">
           {index < history.length - 1 ? (
-            <span className="absolute left-[15px] top-8 h-[calc(100%-16px)] w-px bg-line" />
+            <span className="absolute left-3.75 top-8 h-[calc(100%-16px)] w-px bg-line" />
           ) : null}
           <span className="relative z-10 mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-brand">
             {entry.newStatus === "RESOLVED" ? (
@@ -396,16 +396,16 @@ function Timeline({ history }: { history: IssueHistoryEntry[] }) {
             )}
           </span>
           <div className="min-w-0 pt-1">
-            <p className="text-sm font-semibold text-ink">
+            <p className="text-[0.95rem] font-semibold text-ink">
               {entry.oldStatus
                 ? `Moved from ${statusLabels[entry.oldStatus]} to ${statusLabels[entry.newStatus]}`
                 : `Reported as ${statusLabels[entry.newStatus]}`}
             </p>
-            <p className="mt-1 text-xs text-stone-500">
+            <p className="mt-1 text-[0.8rem] dark:text-slate-300">
               {entry.changedBy.name} · {formatDateTime(entry.createdAt)}
             </p>
             {entry.note ? (
-              <p className="mt-2 rounded-lg bg-stone-50 px-3 py-2 text-sm leading-6 text-stone-600">
+              <p className="mt-2 rounded-lg bg-stone-100 px-3 py-2 text-sm leading-6 ">
                 {truncate(entry.note, 400)}
               </p>
             ) : null}
