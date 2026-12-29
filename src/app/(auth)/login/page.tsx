@@ -240,39 +240,6 @@ export default function LoginPage() {
         </Button>
       </form>
 
-      {googleEnabled ? (
-        <div className="mt-6">
-          <div className="flex items-center gap-3">
-            <span className="h-px flex-1 bg-line" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em]">
-              or continue with
-            </span>
-            <span className="h-px flex-1 bg-line" />
-          </div>
-          {googleIdTokenEnabled ? (
-            <GoogleAuthProvider>
-              <GoogleIdentityButton
-                disabled={pending !== null}
-                onSuccess={(idToken) => void signInWithGoogle(idToken)}
-                onError={handleGoogleError}
-              />
-            </GoogleAuthProvider>
-          ) : (
-            <a
-              href="/api/auth/google"
-              className={buttonStyles({
-                variant: "outline",
-                size: "lg",
-                className: `mt-3 w-full ${pending !== null ? "pointer-events-none opacity-50" : ""}`,
-              })}
-            >
-              <span className="text-base font-bold text-[#4285F4]">G</span>
-              Continue with Google
-            </a>
-          )}
-        </div>
-      ) : null}
-
       {quickLogins.length > 0 ? (
         <div className="mt-6">
           <div className="flex items-center gap-3">
@@ -308,6 +275,39 @@ export default function LoginPage() {
               </Button>
             ))}
           </div>
+        </div>
+      ) : null}
+
+      {googleEnabled ? (
+        <div className="mt-6">
+          <div className="flex items-center gap-3">
+            <span className="h-px flex-1 bg-line" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em]">
+              or continue with
+            </span>
+            <span className="h-px flex-1 bg-line" />
+          </div>
+          {googleIdTokenEnabled ? (
+            <GoogleAuthProvider>
+              <GoogleIdentityButton
+                disabled={pending !== null}
+                onSuccess={(idToken) => void signInWithGoogle(idToken)}
+                onError={handleGoogleError}
+              />
+            </GoogleAuthProvider>
+          ) : (
+            <a
+              href="/api/auth/google"
+              className={buttonStyles({
+                variant: "outline",
+                size: "lg",
+                className: `mt-3 w-full ${pending !== null ? "pointer-events-none opacity-50" : ""}`,
+              })}
+            >
+              <span className="text-base font-bold text-[#4285F4]">G</span>
+              Continue with Google
+            </a>
+          )}
         </div>
       ) : null}
     </AuthShell>

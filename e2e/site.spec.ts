@@ -138,6 +138,18 @@ test("login page offers Google sign-in when enabled", async ({ page }) => {
   await expect(googleLink).toHaveAttribute("href", "/api/auth/google");
 });
 
+test("login page omits the default Google button without redirect support", async ({
+  page,
+}) => {
+  await mockApi(page, { googleIdTokenEnabled: true });
+  await page.goto("/login");
+
+  await expect(
+    page.getByRole("link", { name: "Continue with Google" }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Google/i })).toHaveCount(0);
+});
+
 test("Google completion page reports callback failures", async ({ page }) => {
   await page.goto("/auth/google/complete?status=error&reason=failed");
 

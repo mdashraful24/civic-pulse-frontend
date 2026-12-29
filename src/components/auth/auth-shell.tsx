@@ -72,27 +72,29 @@ export function AuthShell({
 
       <main className="flex flex-col bg-paper">
         <div className="flex items-center justify-between p-4">
-          <Logo className="lg:hidden" />
-          <div className="ml-auto flex items-center gap-3">
-            <ThemeToggle />
+          <div className="flex items-center gap-4">
+            <Logo className="lg:hidden" />
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-700 transition hover:text-brand"
+              className="hidden lg:inline-flex items-center gap-1.5 text-sm font-semibold text-stone-700 transition hover:text-brand"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Home
             </Link>
           </div>
+          <ThemeToggle />
         </div>
         <div className="flex flex-1 items-center justify-center px-4 pb-12">
           <div className="w-full max-w-105">
             <h1 className="text-3xl font-semibold tracking-[-0.04em] text-ink">
               {title}
             </h1>
-            <p className="mt-3 text-[1.05rem] dark:text-white/80">{description}</p>
+            <p className="mt-3 text-[1.05rem] dark:text-white/80">
+              {description}
+            </p>
             <div className="mt-7">{children}</div>
             {footer ? (
-              <div className="mt-4 border-t border-line pt-3">{footer}</div>
+              <div className="mt-5 border-t border-line pt-5">{footer}</div>
             ) : null}
           </div>
         </div>
