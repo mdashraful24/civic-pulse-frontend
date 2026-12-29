@@ -156,7 +156,7 @@ export function HomeHero({
                       <span className="block truncate text-sm font-semibold text-ink">
                         {issue.title}
                       </span>
-                      <span className="mt-1 flex items-center gap-1.5 truncate text-xs text-stone-600 dark:text-slate-300/85">
+                      <span className="mt-1 flex items-center gap-1.5 truncate text-[0.8rem] text-stone-700 dark:text-slate-300">
                         <MapPin className="h-3 w-3 shrink-0" />
                         <span className="truncate">{issue.location}</span>
                         <span className="hidden xs:inline">·</span>

@@ -5,6 +5,7 @@ import {
   MapPin,
   MessageCircle,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 import Link from "next/link";
 import { buttonStyles } from "@/components/ui/button";
@@ -48,16 +49,19 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <main className="flex-1 overflow-x-hidden">
-      <section className="border-b border-line bg-accent/20">
-        <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:px-8 lg:py-24">
+      {/* Contact Section */}
+      <section className="relative overflow-x-hidden border-b border-line">
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_80%_10%,#d8e9df_0,transparent_38%),radial-gradient(circle_at_10%_80%,#f6e2bf_0,transparent_35%)] dark:bg-[radial-gradient(circle_at_80%_10%,#123a2f_0,transparent_38%),radial-gradient(circle_at_10%_80%,#3a2d16_0,transparent_35%)]" />
+        <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-10 md:py-14 lg:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
+            <div className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-surface/70 px-3 py-1 text-[1rem] font-semibold text-brand shadow-sm backdrop-blur">
+              <Sparkles className="h-3.5 w-3.5" />
               Contact us
-            </p>
-            <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.05em] text-ink sm:text-6xl">
+            </div>
+            <h1 className="mt-6 max-w-xl text-5xl md:text-6xl font-semibold tracking-[-0.03em] text-ink">
               We are here to help keep the loop moving.
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-8 text-stone-600">
+            <p className="pt-8 text-lg md:text-xl leading-relaxed text-stone-700 dark:text-slate-300/90">
               Choose the right channel below and we will route your question to
               the team best placed to answer it.
             </p>
@@ -65,14 +69,14 @@ export default function ContactPage() {
 
           <div className="relative">
             <div className="absolute -bottom-5 -right-3 h-32 w-32 rounded-full bg-brand-soft" />
-            <div className="relative rounded-[32px] border border-line bg-surface p-7 shadow-xl shadow-ink/5">
+            <div className="relative rounded-3xl border border-line bg-surface p-7 shadow-xl shadow-ink/5">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-solid text-accent">
                 <MapPin className="h-5 w-5" />
               </div>
-              <p className="mt-6 text-xl font-semibold tracking-[-0.02em] text-ink">
-                Serving neighbourhoods everywhere.
+              <p className="mt-6 text-2xl font-semibold tracking-[-0.02em] text-ink">
+                Serving neighborhoods everywhere.
               </p>
-              <p className="mt-2 text-sm leading-6 text-stone-500">
+              <p className="mt-2 text-[1.05rem] leading-relaxed text-stone-700 dark:text-slate-300/90">
                 CivicPulse is built for local issues in any community, with one
                 shared public record for every report.
               </p>
@@ -82,16 +86,17 @@ export default function ContactPage() {
         </div>
       </section>
 
+      {/* Channels Section */}
       <section id="channels" className="bg-surface-strong text-ink">
-        <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8 lg:py-24">
+        <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-10 md:py-14 lg:py-20 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
+            <p className="text-sm font-bold uppercase tracking-widest text-brand">
               Direct channels
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em]">
+            <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-ink">
               Talk to a real team.
             </h2>
-            <p className="mt-4 max-w-sm text-sm leading-7 text-ink/60">
+            <p className="mt-5 w-full lg:max-w-lg space-y-5 text-[1.1rem] leading-relaxed tracking-wide text-stone-700 dark:text-slate-300/90">
               We aim to acknowledge general and support enquiries within two
               business days. Security reports are reviewed as soon as they
               arrive.
@@ -103,52 +108,57 @@ export default function ContactPage() {
               <a
                 key={channel.address}
                 href={`mailto:${channel.address}`}
-                className="group flex flex-wrap items-center justify-between gap-5 rounded-3xl border border-line bg-surface/70 p-6 transition hover:border-brand/30 hover:bg-surface sm:p-8"
+                className="group flex flex-wrap items-center justify-between gap-5 rounded-3xl border border-line bg-surface/70 p-6 transition hover:border-brand/30 hover:bg-surface"
               >
                 <div className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-ink">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-solid text-accent">
                     <channel.icon className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-ink/50">
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-ink/80">
                       {channel.label}
                     </p>
                     <p className="mt-2 text-xl font-semibold break-all">
                       {channel.address}
                     </p>
-                    <p className="mt-2 max-w-md text-sm leading-6 text-ink/60">
+                    <p className="mt-1 max-w-md text-[1.05rem] leading-relaxed text-stone-700 dark:text-slate-300/90">
                       {channel.text}
                     </p>
                   </div>
                 </div>
-                <ArrowUpRight className="h-5 w-5 text-accent transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-5 w-5 text-brand transition group-hover:translate-x-1 group-hover:-translate-y-1" />
               </a>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="before-you-write" className="bg-surface">
-        <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_0.8fr] lg:px-8 lg:py-24">
+      {/* Before you write */}
+      <section
+        id="before-you-write"
+        className="border-t border-line bg-surface-muted/60"
+      >
+        <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-10 md:py-14 lg:py-20 lg:grid-cols-[1fr_0.8fr]">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
+            <p className="text-sm font-bold uppercase tracking-widest text-brand">
               Before you write
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
+            <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-ink">
               Three questions we can answer faster.
             </h2>
-            <div className="mt-8 grid gap-3">
+
+            <div className="mt-8 grid gap-4">
               {topics.map(([title, text], index) => (
                 <div
                   key={title}
-                  className="flex gap-4 rounded-2xl border border-line bg-surface-muted p-5"
+                  className="flex gap-4 rounded-2xl border border-line bg-surface p-5"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-solid text-xs font-bold text-accent">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-solid font-bold text-accent">
                     {index + 1}
                   </span>
                   <div>
                     <p className="font-bold text-ink">{title}</p>
-                    <p className="mt-1 text-sm leading-6 text-stone-500">
+                    <p className="text-[1.05rem] leading-relaxed text-stone-700 dark:text-slate-300/90">
                       {text}
                     </p>
                   </div>
@@ -157,24 +167,28 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <aside className="space-y-4">
-            <div className="rounded-3xl border border-line p-6">
-              <Clock className="h-6 w-6 text-brand" />
+          <aside className="grid gap-4">
+            <div className="rounded-3xl border border-line bg-surface p-6">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-solid text-accent">
+                <Clock className="h-6 w-6" />
+              </span>
               <p className="mt-5 text-lg font-semibold text-ink">
                 Response times
               </p>
-              <p className="mt-2 text-sm leading-6 text-stone-500">
+              <p className="mt-2 text-[1.05rem] leading-relaxed text-stone-700 dark:text-slate-300/90">
                 General and support enquiries: two business days. Security
                 reports: prioritised immediately.
               </p>
             </div>
 
             <div className="rounded-3xl bg-brand-soft p-6">
-              <ShieldCheck className="h-6 w-6 text-brand" />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-solid text-accent">
+                <ShieldCheck className="h-6 w-6" />
+              </span>
               <p className="mt-5 text-lg font-semibold text-ink">
                 Security and privacy
               </p>
-              <p className="mt-2 text-sm leading-6 text-stone-600">
+              <p className="mt-2 text-[1.05rem] leading-relaxed text-stone-700 dark:text-slate-300/90">
                 For a suspected vulnerability, use our{" "}
                 <Link
                   className="font-semibold text-brand hover:text-brand-dark"
@@ -196,23 +210,26 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-surface-muted py-14">
-        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-          <div>
-            <h2 className="text-2xl font-semibold tracking-[-0.025em] text-ink">
-              Want to see the public record first?
-            </h2>
-            <p className="mt-2 text-sm text-stone-500">
-              Browse current reports before getting in touch.
-            </p>
+      {/* Browse Issues Section */}
+      <section className="border-t border-line bg-surface-strong">
+        <div className="mx-auto w-full max-w-7xl px-4 py-10 md:py-14 lg:py-20">
+          <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-line bg-surface px-6 py-8 shadow-sm sm:px-10">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-widest text-brand">
+                Explore the public record
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink">
+                Want to see the public record first?
+              </h2>
+              <p className="mt-2 text-[1.05rem] text-stone-700 dark:text-slate-300/90">
+                Browse current reports before getting in touch.
+              </p>
+            </div>
+            <Link href="/issues" className={buttonStyles({ size: "lg" })}>
+              Browse issues
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </div>
-          <Link
-            href="/issues"
-            className={buttonStyles({ variant: "outline", size: "lg" })}
-          >
-            Browse issues
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
         </div>
       </section>
     </main>
