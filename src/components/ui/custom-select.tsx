@@ -62,7 +62,7 @@ export function CustomSelect<T extends string>({
           <span
             className={cn(
               !current && !placeholder && !value ? "text-stone-400" : "",
-            )}
+            ) + "text-[1rem]"}
           >
             {display}
           </span>

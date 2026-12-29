@@ -184,7 +184,7 @@ export function IssueBrowser() {
               className="sm:col-span-2 lg:col-span-1"
             >
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600 dark:text-slate-300" />
                 <Input
                   value={searchInput}
                   onChange={(event) => {
@@ -192,7 +192,7 @@ export function IssueBrowser() {
                     setPage(1);
                   }}
                   placeholder="Title, description or location…"
-                  className="pl-10 placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 pr-11 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
+                  className="pl-10 md:text-[1rem] placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 pr-11 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
                   maxLength={120}
                 />
               </div>
@@ -280,7 +280,7 @@ export function IssueBrowser() {
             <p className="font-semibold text-rose-800">
               We couldn’t load the issue map.
             </p>
-            <p className="mt-1 text-sm text-rose-700">
+            <p className="mt-1 text-[1rem] text-rose-700">
               {getApiErrorMessage(query.error)}
             </p>
             <Button
