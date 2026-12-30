@@ -8,6 +8,8 @@ export const metadata: Metadata = {
     "Search reports by meaning and run a structured AI triage workflow.",
 };
 
+export const instant = false;
+
 export default function AIPage() {
   return (
     <div className="mx-auto w-full">

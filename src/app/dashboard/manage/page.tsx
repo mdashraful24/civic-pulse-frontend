@@ -6,6 +6,8 @@ export const metadata = {
   title: "Manage issues",
 };
 
+export const instant = false;
+
 export default function ManageIssuesPage() {
   return (
     <Suspense fallback={<PageLoader label="Loading issue management" />}>
