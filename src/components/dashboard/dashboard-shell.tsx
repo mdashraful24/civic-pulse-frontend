@@ -177,10 +177,10 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               key={item.href}
               href={item.href}
               className={cn(
-                "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.9rem] font-semibold transition",
+                "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[1rem] transition",
                 active
                   ? "bg-brand-soft text-brand border-l-2 border-brand"
-                  : "text-slate-600 dark:text-slate-300/80 hover:bg-ink/5 hover:text-ink",
+                  : "dark:text-slate-300/80 hover:bg-ink/5 hover:text-ink",
               )}
             >
               <item.icon
@@ -188,7 +188,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
                   "h-4 w-4",
                   active
                     ? "text-brand"
-                    : "text-stone-500 group-hover:text-brand",
+                    : "group-hover:text-brand",
                 )}
               />
               {item.label}

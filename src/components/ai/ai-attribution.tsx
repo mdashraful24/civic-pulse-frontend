@@ -10,7 +10,7 @@ export function AIAttributionLine({
   attribution: AIAttribution;
 }) {
   return (
-    <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-stone-500">
+    <div className="mt-6 flex flex-wrap items-center gap-2 text-[0.9rem] border-t pt-5">
       <Badge className="bg-brand-soft text-brand ring-brand/15">
         <Sparkles className="h-3 w-3" />
         {attribution.provider}

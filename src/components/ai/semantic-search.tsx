@@ -26,7 +26,7 @@ export function SemanticSearch() {
           Semantic issue search
         </h3>
       </div>
-      <p className="mt-2 text-sm leading-6 text-stone-700 dark:text-slate-300/90">
+      <p className="mt-2 text-[1rem] leading-6 dark:text-slate-300/90">
         Finds reports by meaning using TF-IDF vectors and cosine similarity, not
         just exact words.
       </p>
@@ -57,7 +57,7 @@ export function SemanticSearch() {
           type="submit"
           loading={mutation.isPending}
           disabled={query.trim().length < 2}
-          className="sm:mb-0.5"
+          className="sm:mb-0.5 cursor-pointer"
         >
           <Sparkles className="h-4 w-4" />
           Search
@@ -89,7 +89,7 @@ export function SemanticSearch() {
               description="Try different wording or a broader description."
             />
           ) : (
-            <ul className="mt-3 divide-y divide-line/70">
+            <ul className="mt-1 divide-y divide-line/70">
               {data.results.map((issue) => (
                 <li key={issue.id} className="flex items-center gap-3 py-3">
                   <div className="min-w-0 flex-1">
@@ -99,12 +99,12 @@ export function SemanticSearch() {
                     >
                       {issue.title}
                     </Link>
-                    <p className="mt-1 text-xs text-stone-600 dark:text-slate-300/90">
+                    <p className="mt-1 text-[0.85rem] dark:text-slate-300/90">
                       {categoryLabels[issue.category]} · {issue.location} ·{" "}
                       {statusLabels[issue.status]}
                     </p>
                   </div>
-                  <span className="rounded-lg bg-brand-soft px-2 py-1 text-xs font-bold text-brand">
+                  <span className="rounded-lg bg-brand-soft px-2 py-1 font-semibold text-brand">
                     {Math.round(issue.similarity * 100)}% match
                   </span>
                 </li>
