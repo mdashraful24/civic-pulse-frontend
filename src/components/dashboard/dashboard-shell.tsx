@@ -283,7 +283,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <main className="mx-auto w-full flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        <main className="mx-auto w-full flex-1 px-4 py-6 lg:px-8">
           {children}
         </main>
       </div>

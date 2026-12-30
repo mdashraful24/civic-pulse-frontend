@@ -300,13 +300,13 @@ export function IssueForm({
         </div>
       ) : null}
 
-      <div className="flex flex-wrap justify-end gap-2 pt-2">
+      <div className="flex flex-wrap justify-end gap-3 pt-2">
         {onCancel ? (
-          <Button type="button" variant="ghost" onClick={onCancel} className="cursor-pointer">
+          <Button type="button" variant="outline" size="sm" onClick={onCancel} className="cursor-pointer">
             Cancel
           </Button>
         ) : null}
-        <Button type="submit" loading={loading} className="cursor-pointer">
+        <Button type="submit" loading={loading} size="sm" className="cursor-pointer">
           {mode === "create" ? "Submit report" : "Save changes"}
         </Button>
       </div>

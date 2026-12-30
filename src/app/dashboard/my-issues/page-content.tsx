@@ -188,7 +188,7 @@ export function MyIssuesPage() {
         </div>
 
         {query.isError ? (
-          <div className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-700">
+          <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">
             <p className="font-semibold">Your issues could not load.</p>
             <p className="mt-1">{getApiErrorMessage(query.error)}</p>
             <Button
@@ -244,7 +244,7 @@ export function MyIssuesPage() {
                 ? "No reports match those filters"
                 : "You haven’t reported anything yet"
             }
-            description="When something needs attention in your neighbourhood, put it on the map. It takes less than a minute."
+            description="When something needs attention in your neighborhood, put it on the map. It takes less than a minute."
             action={
               <Link
                 href="/dashboard/report"
@@ -290,14 +290,16 @@ export function MyIssuesPage() {
           onClose={() => setDeleting(null)}
           title="Delete this report?"
           description="This cannot be undone. The public timeline and any attached photo will also be removed."
-          size="sm"
+          size="md"
           footer={
             <Button
               variant="danger"
+              size="sm"
               loading={deleteMutation.isPending}
               onClick={() => {
                 if (deleting) deleteMutation.mutate(deleting);
               }}
+              className="cursor-pointer"
             >
               Delete report
             </Button>
@@ -308,7 +310,7 @@ export function MyIssuesPage() {
               <p className="text-base font-semibold text-ink">
                 {deleting.title}
               </p>
-              <p className="mt-1 text-sm text-stone-600 dark:text-slate-300/90">
+              <p className="mt-1 text-[1rem] text-slate-700 dark:text-slate-300/90">
                 {deleting.location} · {formatDate(deleting.createdAt)}
               </p>
             </div>
@@ -371,7 +373,7 @@ function MyIssueRow({
             </span>
             <PriorityBadge priority={issue.priority} />
           </div>
-          <p className="mt-1.5 text-base leading-7 text-stone-700 dark:text-slate-300/90">
+          <p className="mt-1 text-base leading-7 text-stone-700 dark:text-slate-300/90">
             {issue.location} · reported {timeAgo(issue.createdAt)}
           </p>
           {!editable ? (
@@ -381,7 +383,7 @@ function MyIssueRow({
             </p>
           ) : null}
         </div>
-        <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+        <div className="flex flex-wrap items-center gap-4 sm:justify-end">
           <Link
             href={`/issues/${issue.id}`}
             className={buttonStyles({ variant: "outline", size: "sm" })}
@@ -390,23 +392,24 @@ function MyIssueRow({
           </Link>
           {editable ? (
             <>
-              <Button variant="ghost" size="sm" onClick={onEdit}>
+              <Button variant="outline" size="sm" onClick={onEdit} className="cursor-pointer">
                 <FilePenLine className="h-3.5 w-3.5" />
                 Edit
               </Button>
               <Button
-                variant="ghost"
+                variant="outline"
                 size="sm"
                 loading={busy}
                 onClick={onPhoto}
+                className="cursor-pointer"
               >
                 <Camera className="h-3.5 w-3.5" />
                 Photo
               </Button>
               <Button
-                variant="ghost"
+                variant="outline"
                 size="sm"
-                className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                className="text-red-600 hover:bg-red-50 hover:text-red-500 hover:border-red-500 cursor-pointer"
                 onClick={onDelete}
               >
                 <Trash2 className="h-3.5 w-3.5" />
@@ -414,7 +417,7 @@ function MyIssueRow({
               </Button>
             </>
           ) : (
-            <Badge className="bg-stone-100 text-stone-500 ring-stone-200">
+            <Badge className="bg-stone-100 text-slate-500 ring-slate-200 py-2">
               {issue.assignee
                 ? `Assigned to ${issue.assignee.name}`
                 : "Awaiting action"}

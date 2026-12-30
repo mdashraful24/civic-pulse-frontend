@@ -32,10 +32,10 @@ export function PhotoPreviewDialog({
       size="sm"
       footer={
         <>
-          <Button variant="ghost" onClick={onCancel} disabled={uploading}>
+          <Button variant="outline" onClick={onCancel} disabled={uploading} size="sm" className="cursor-pointer">
             Cancel
           </Button>
-          <Button onClick={onUpload} loading={uploading}>
+          <Button onClick={onUpload} loading={uploading} size="sm" className="cursor-pointer">
             Upload photo
           </Button>
         </>
@@ -55,8 +55,9 @@ export function PhotoPreviewDialog({
           </div>
         )}
       </div>
-      <p className="mt-2 text-xs text-stone-500">
-        {fileName ? `${fileName} · ` : ""}Nothing is uploaded until you confirm.
+      <p className="mt-2 flex flex-col gap-y-0.5 text-[0.8rem] dark:text-slate-300/90">
+        {fileName ? `${fileName}` : ""}
+        <span>Nothing is uploaded until you confirm.</span>
       </p>
     </Modal>
   );

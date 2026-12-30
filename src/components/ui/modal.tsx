@@ -129,11 +129,11 @@ export function Modal({
       >
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
           <div>
-            <h2 className="text-lg font-bold tracking-tight text-ink">
+            <h2 className="text-xl font-bold tracking-tight text-ink">
               {title}
             </h2>
             {description ? (
-              <p id={descriptionId} className="mt-0.5 text-sm text-stone-500">
+              <p id={descriptionId} className="mt-1.5 text-[1rem] text-slate-700 dark:text-slate-300/90">
                 {description}
               </p>
             ) : null}
@@ -141,7 +141,7 @@ export function Modal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-stone-500 transition hover:bg-stone-100 hover:text-ink"
+            className="rounded-lg p-1.5 text-slate-600 transition hover:bg-slate-100 hover:text-ink"
             aria-label="Close dialog"
           >
             <X className="h-5 w-5" />
@@ -149,7 +149,7 @@ export function Modal({
         </div>
         <div className="overflow-y-auto px-5 py-5 sm:px-6">{children}</div>
         {footer ? (
-          <div className="flex flex-wrap justify-end gap-2 border-t border-line bg-stone-50/70 px-5 py-3 sm:px-6">
+          <div className="flex flex-wrap justify-end gap-2 border-t border-line bg-slate-50/70 px-5 py-3 sm:px-6">
             {footer}
           </div>
         ) : null}
