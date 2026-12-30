@@ -350,7 +350,7 @@ export function ManageIssues() {
                             />
                             <div className="min-w-0">
                               <Link
-                                href={`/issues/${issue.id}`}
+                                href={`/issues/${issue.id}?from=manage`}
                                 className="block truncate font-semibold text-ink hover:text-brand"
                               >
                                 {issue.title}
@@ -426,7 +426,7 @@ export function ManageIssues() {
                   </div>
                   <div className="mt-3 flex items-center justify-between gap-2 border-t border-line pt-3">
                     <Link
-                      href={`/issues/${issue.id}`}
+                      href={`/issues/${issue.id}?from=manage`}
                       className="text-sm font-semibold text-brand"
                     >
                       View report
@@ -512,7 +512,7 @@ export function ManageIssues() {
                 <CategoryTile category={selected.category} />
                 <div className="min-w-0 flex-1">
                   <Link
-                    href={`/issues/${selected.id}`}
+                    href={`/issues/${selected.id}?from=manage`}
                     className="font-semibold text-ink hover:text-brand"
                   >
                     {selected.title}
@@ -522,7 +522,7 @@ export function ManageIssues() {
                   </p>
                 </div>
                 <Link
-                  href={`/issues/${selected.id}`}
+                  href={`/issues/${selected.id}?from=manage`}
                   className="rounded-lg p-1.5 text-stone-400 hover:bg-surface hover:text-brand"
                   aria-label="Open public issue page"
                 >

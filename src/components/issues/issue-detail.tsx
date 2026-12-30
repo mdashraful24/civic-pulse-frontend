@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { IssueAITools } from "@/components/ai/issue-ai-tools";
 import { useAuth } from "@/components/auth-provider";
@@ -35,8 +36,31 @@ import { formatDateTime, timeAgo, truncate } from "@/lib/format";
 import { cachePolicy } from "@/lib/query-cache";
 import type { IssueHistoryEntry } from "@/lib/types";
 
+const issueBackLinks = {
+  "my-issues": {
+    href: "/dashboard/my-issues",
+    label: "Back to my issues",
+  },
+  manage: {
+    href: "/dashboard/manage",
+    label: "Back to managed issues",
+  },
+  default: {
+    href: "/issues",
+    label: "Back to issues",
+  },
+} as const;
+
 export function IssueDetail({ issueId }: { issueId: string }) {
   const { user } = useAuth();
+  const searchParams = useSearchParams();
+  const from = searchParams.get("from");
+  const backLink =
+    from === "my-issues"
+      ? issueBackLinks["my-issues"]
+      : from === "manage"
+        ? issueBackLinks.manage
+        : issueBackLinks.default;
   const issueQuery = useQuery({
     queryKey: ["issue", issueId],
     queryFn: () => api.issues.get(issueId),
@@ -61,7 +85,7 @@ export function IssueDetail({ issueId }: { issueId: string }) {
 
   if (issueQuery.isLoading) {
     return (
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10">
         <Skeleton className="h-4 w-36" />
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
           <div className="space-y-4">
@@ -88,11 +112,11 @@ export function IssueDetail({ issueId }: { issueId: string }) {
           {getApiErrorMessage(issueQuery.error)}
         </p>
         <Link
-          href="/issues"
+          href={backLink.href}
           className={buttonStyles({ variant: "outline", className: "mt-6" })}
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to all issues
+          {backLink.label}
         </Link>
       </main>
     );
@@ -103,17 +127,22 @@ export function IssueDetail({ issueId }: { issueId: string }) {
   return (
     <main className="flex-1">
       <section className="border-b border-line bg-surface-muted">
-        <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl px-4 py-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
-              href="/issues"
+              href={backLink.href}
               className="inline-flex items-center gap-2 text-sm font-semibold text-stone-600 transition hover:text-brand"
             >
               <ArrowLeft className="h-4 w-4" />
-              Back to issues
+              {backLink.label}
             </Link>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" onClick={copyLink} className="cursor-pointer">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={copyLink}
+                className="cursor-pointer"
+              >
                 <Copy className="h-3.5 w-3.5" />
                 Copy link
               </Button>
@@ -163,7 +192,7 @@ export function IssueDetail({ issueId }: { issueId: string }) {
         </div>
       </section>
 
-      <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1.4fr_0.8fr] lg:px-8 lg:py-10">
+      <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-10 lg:grid-cols-[1.4fr_0.8fr]">
         <div className="space-y-5">
           {issue.imageUrl ? (
             <div className="relative aspect-16/10 overflow-hidden rounded-2xl border border-line bg-stone-100 shadow-sm">
@@ -227,7 +256,9 @@ export function IssueDetail({ issueId }: { issueId: string }) {
                 </h2>
               </div>
               {historyQuery.isFetching ? (
-                <span className="text-sm text-slate-700 dark:text-slate-300">Refreshing…</span>
+                <span className="text-sm text-slate-700 dark:text-slate-300">
+                  Refreshing…
+                </span>
               ) : null}
             </div>
 
@@ -310,10 +341,10 @@ export function IssueDetail({ issueId }: { issueId: string }) {
                     <Clock3 className="h-4 w-4" />
                   </div>
                   <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-600/80 dark:text-slate-300/80">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-600/80 dark:text-slate-300/80">
                       Assigned to
                     </p>
-                      <p className="text-sm font-medium text-ink">
+                    <p className="text-sm font-medium text-ink">
                       Awaiting assignment
                     </p>
                   </div>
@@ -325,7 +356,9 @@ export function IssueDetail({ issueId }: { issueId: string }) {
           <div className="rounded-2xl border border-brand/15 bg-brand-soft/60 p-5">
             <div className="flex items-center gap-2 text-brand">
               <Share2 className="h-4 w-4" />
-              <p className="text-[0.95rem] font-bold">Keep the conversation going</p>
+              <p className="text-[0.95rem] font-bold">
+                Keep the conversation going
+              </p>
             </div>
             <p className="mt-2 text-[0.85rem] leading-5 text-slate-700 dark:text-slate-300">
               Share this report with a neighbor so more people can follow the
@@ -350,7 +383,9 @@ export function IssueDetail({ issueId }: { issueId: string }) {
 function InfoRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
-      <dt className="text-xs font-medium text-slate-700 dark:text-slate-300">{label}</dt>
+      <dt className="text-xs font-medium text-slate-700 dark:text-slate-300">
+        {label}
+      </dt>
       <dd className="min-w-0">{value}</dd>
     </div>
   );

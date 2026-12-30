@@ -363,7 +363,7 @@ function MyIssueRow({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <Link
-              href={`/issues/${issue.id}`}
+              href={`/issues/${issue.id}?from=my-issues`}
               className="text-base font-semibold text-ink transition hover:text-brand"
             >
               {issue.title}
@@ -385,14 +385,19 @@ function MyIssueRow({
         </div>
         <div className="flex flex-wrap items-center gap-4 sm:justify-end">
           <Link
-            href={`/issues/${issue.id}`}
+            href={`/issues/${issue.id}?from=my-issues`}
             className={buttonStyles({ variant: "outline", size: "sm" })}
           >
             View
           </Link>
           {editable ? (
             <>
-              <Button variant="outline" size="sm" onClick={onEdit} className="cursor-pointer">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={onEdit}
+                className="cursor-pointer"
+              >
                 <FilePenLine className="h-3.5 w-3.5" />
                 Edit
               </Button>
