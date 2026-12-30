@@ -127,7 +127,9 @@ export function SettingsPage() {
             ) : null}
 
             <section className="rounded-2xl border border-dashed border-line bg-surface p-5">
-              <h3 className="text-sm font-bold text-ink">Add a setting</h3>
+              <h3 className="text-lg font-semibold tracking-tight text-ink">
+                Add a setting
+              </h3>
               <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
                 <FormField
                   label="Key"

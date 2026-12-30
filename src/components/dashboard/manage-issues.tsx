@@ -329,7 +329,7 @@ export function ManageIssues() {
             <div className="hidden overflow-hidden rounded-2xl border border-line bg-surface shadow-sm md:block">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-line bg-stone-50/80 text-[11px] font-bold uppercase tracking-[0.12em] text-stone-500">
+                  <thead className="border-b border-line bg-stone-50/80 text-xs font-bold uppercase tracking-[0.14em] text-brand">
                     <tr>
                       <th className="px-5 py-3">Issue</th>
                       <th className="px-4 py-3">Status</th>
@@ -355,7 +355,7 @@ export function ManageIssues() {
                               >
                                 {issue.title}
                               </Link>
-                              <p className="truncate text-[11px] text-stone-500">
+                              <p className="truncate text-xs text-stone-600 dark:text-slate-300/90">
                                 {issue.location}
                               </p>
                             </div>
@@ -369,7 +369,7 @@ export function ManageIssues() {
                         </td>
                         <td className="px-4 py-3">
                           {issue.assignee ? (
-                            <span className="flex items-center gap-2 text-xs font-medium text-stone-600">
+                            <span className="flex items-center gap-2 text-sm font-medium text-stone-700 dark:text-slate-300/90">
                               <Avatar
                                 name={issue.assignee.name}
                                 src={issue.assignee.imageUrl}
@@ -380,12 +380,12 @@ export function ManageIssues() {
                               </span>
                             </span>
                           ) : (
-                            <span className="text-xs text-stone-400">
+                            <span className="text-sm text-stone-500">
                               Unassigned
                             </span>
                           )}
                         </td>
-                        <td className="px-4 py-3 text-xs text-stone-500">
+                        <td className="px-4 py-3 text-sm text-stone-600 dark:text-slate-300/90">
                           {timeAgo(issue.createdAt)}
                         </td>
                         <td className="px-5 py-3 text-right">
@@ -415,7 +415,7 @@ export function ManageIssues() {
                     <CategoryTile category={issue.category} />
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold text-ink">{issue.title}</p>
-                      <p className="mt-0.5 text-xs text-stone-500">
+                      <p className="mt-1 text-sm text-stone-600 dark:text-slate-300/90">
                         {issue.location} · {timeAgo(issue.createdAt)}
                       </p>
                       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -427,7 +427,7 @@ export function ManageIssues() {
                   <div className="mt-3 flex items-center justify-between gap-2 border-t border-line pt-3">
                     <Link
                       href={`/issues/${issue.id}`}
-                      className="text-xs font-semibold text-brand"
+                      className="text-sm font-semibold text-brand"
                     >
                       View report
                     </Link>
@@ -517,7 +517,7 @@ export function ManageIssues() {
                   >
                     {selected.title}
                   </Link>
-                  <p className="mt-0.5 text-xs text-stone-500">
+                  <p className="mt-1 text-sm text-stone-600 dark:text-slate-300/90">
                     {selected.location} · reported by {selected.reporter.name}
                   </p>
                 </div>
@@ -593,7 +593,7 @@ export function ManageIssues() {
                         : "Add photo"}
                     </Button>
                     {photo ? (
-                      <span className="truncate text-[11px] text-stone-500">
+                      <span className="truncate text-xs text-stone-600 dark:text-slate-300/90">
                         {photo.name}
                       </span>
                     ) : null}

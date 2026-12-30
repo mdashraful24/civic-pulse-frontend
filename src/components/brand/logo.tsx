@@ -23,7 +23,7 @@ export function Logo({
         <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-paper bg-accent" />
       </span>
       {compact ? null : (
-        <span className="text-2xl leading-none">
+        <span className="text-[1.4rem] leading-none">
           Civic<span className="text-brand">Pulse</span>
         </span>
       )}

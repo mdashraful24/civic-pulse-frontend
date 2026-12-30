@@ -224,7 +224,7 @@ export function AdminUserForm({
           </FormField>
         </div>
         {isSelf ? (
-          <p className="rounded-xl bg-stone-50 p-3 text-xs text-stone-500">
+          <p className="rounded-xl bg-stone-50 p-3 text-sm leading-6 text-stone-700 dark:bg-stone-100 dark:text-slate-300/90">
             Your own role and status are managed by another administrator.
           </p>
         ) : null}

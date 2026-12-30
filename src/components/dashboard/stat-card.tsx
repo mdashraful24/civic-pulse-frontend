@@ -27,14 +27,14 @@ export function StatCard({
   loading?: boolean;
 }) {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+    <div className="rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-stone-500">
+          <p className="text-sm font-bold uppercase tracking-[0.1rem] text-brand">
             {label}
           </p>
-          <div className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-            {loading ? <Skeleton className="h-8 w-14" /> : formatNumber(value)}
+          <div className="mt-0.5 text-3xl font-semibold tracking-[-0.035em] text-ink">
+            {loading ? <Skeleton className="h-9 w-14" /> : formatNumber(value)}
           </div>
         </div>
         <span
@@ -46,7 +46,11 @@ export function StatCard({
           <Icon className="h-5 w-5" />
         </span>
       </div>
-      {hint ? <p className="mt-3 text-xs text-stone-500">{hint}</p> : null}
+      {hint ? (
+        <p className="mt-1.5 text-[0.9rem] leading-6 text-slate-700 dark:text-slate-300/90">
+          {hint}
+        </p>
+      ) : null}
     </div>
   );
 }

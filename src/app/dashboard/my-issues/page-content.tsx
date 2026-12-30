@@ -305,8 +305,10 @@ export function MyIssuesPage() {
         >
           {deleting ? (
             <div className="rounded-xl bg-stone-50 p-4">
-              <p className="text-sm font-semibold text-ink">{deleting.title}</p>
-              <p className="mt-1 text-xs text-stone-500">
+              <p className="text-base font-semibold text-ink">
+                {deleting.title}
+              </p>
+              <p className="mt-1 text-sm text-stone-600 dark:text-slate-300/90">
                 {deleting.location} · {formatDate(deleting.createdAt)}
               </p>
             </div>
@@ -360,7 +362,7 @@ function MyIssueRow({
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href={`/issues/${issue.id}`}
-              className="text-[15px] font-bold text-ink transition hover:text-brand"
+              className="text-base font-semibold text-ink transition hover:text-brand"
             >
               {issue.title}
             </Link>
@@ -369,11 +371,11 @@ function MyIssueRow({
             </span>
             <PriorityBadge priority={issue.priority} />
           </div>
-          <p className="mt-1.5 text-sm leading-6 text-stone-500">
+          <p className="mt-1.5 text-base leading-7 text-stone-700 dark:text-slate-300/90">
             {issue.location} · reported {timeAgo(issue.createdAt)}
           </p>
           {!editable ? (
-            <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-stone-400">
+            <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-stone-500">
               <Lock className="h-3 w-3" />
               Locked once work starts
             </p>

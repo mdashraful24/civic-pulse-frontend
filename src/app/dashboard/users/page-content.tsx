@@ -269,7 +269,7 @@ export function AdminUsersPage() {
             <div className="hidden overflow-hidden rounded-2xl border border-line bg-surface shadow-sm md:block">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-line bg-stone-50/80 text-[11px] font-bold uppercase tracking-[0.12em] text-stone-500">
+                  <thead className="border-b border-line bg-stone-50/80 text-xs font-bold uppercase tracking-[0.14em] text-brand">
                     <tr>
                       <th className="px-5 py-3">Person</th>
                       <th className="px-4 py-3">Role</th>
@@ -300,7 +300,7 @@ export function AdminUsersPage() {
                                   />
                                 ) : null}
                               </p>
-                              <p className="truncate text-[11px] text-stone-500">
+                              <p className="truncate text-xs text-stone-600 dark:text-slate-300/90">
                                 {user.email}
                               </p>
                             </div>
@@ -313,18 +313,18 @@ export function AdminUsersPage() {
                           <UserStatusBadge status={user.status} />
                         </td>
                         <td className="px-4 py-3">
-                          <p className="text-xs font-medium text-stone-600">
+                          <p className="text-sm font-medium text-stone-700 dark:text-slate-300/90">
                             {formatNumber(user._count.reportedIssues)} reported
                           </p>
-                          <p className="text-[11px] text-stone-400">
+                          <p className="text-xs text-stone-500">
                             {formatNumber(user._count.assignedIssues)} assigned
                           </p>
                         </td>
                         <td className="px-4 py-3">
-                          <p className="text-xs text-stone-600">
+                          <p className="text-sm text-stone-700 dark:text-slate-300/90">
                             {formatDate(user.createdAt)}
                           </p>
-                          <p className="text-[11px] text-stone-400">
+                          <p className="text-xs text-stone-500">
                             {user.lastLoginAt
                               ? `Last seen ${timeAgo(user.lastLoginAt)}`
                               : "Never signed in"}
@@ -390,7 +390,7 @@ export function AdminUsersPage() {
                       <p className="truncate font-semibold text-ink">
                         {user.name}
                       </p>
-                      <p className="truncate text-xs text-stone-500">
+                      <p className="truncate text-sm text-stone-600 dark:text-slate-300/90">
                         {user.email}
                       </p>
                       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -399,7 +399,7 @@ export function AdminUsersPage() {
                       </div>
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-line pt-3 text-[11px] text-stone-500">
+                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-line pt-3 text-xs text-stone-600 dark:text-slate-300/90">
                     <span>
                       {formatNumber(user._count.reportedIssues)} reported ·{" "}
                       {formatNumber(user._count.assignedIssues)} assigned
@@ -513,10 +513,10 @@ export function AdminUsersPage() {
             <div className="flex items-center gap-3 rounded-xl bg-stone-50 p-4">
               <Avatar name={removing.name} src={removing.imageUrl} size="md" />
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-ink">
+                <p className="truncate text-base font-semibold text-ink">
                   {removing.name}
                 </p>
-                <p className="truncate text-xs text-stone-500">
+                <p className="truncate text-sm text-stone-600 dark:text-slate-300/90">
                   {removing.email}
                 </p>
               </div>
@@ -524,7 +524,7 @@ export function AdminUsersPage() {
           ) : null}
         </Modal>
 
-        <div className="mt-6 flex items-start gap-2 rounded-xl border border-line bg-surface/60 px-4 py-3 text-xs text-stone-500">
+        <div className="mt-6 flex items-start gap-2 rounded-xl border border-line bg-surface/60 px-4 py-3 text-sm leading-6 text-stone-700 dark:text-slate-300/90">
           <UserRound className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" />
           <p>
             Profile photos are public on issues a person reports or works on.

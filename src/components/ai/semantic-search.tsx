@@ -22,11 +22,11 @@ export function SemanticSearch() {
     <section className="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6">
       <div className="flex items-center gap-2">
         <Search className="h-4 w-4 text-brand" />
-        <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-stone-500">
+        <h3 className="text-lg font-semibold tracking-tight text-ink">
           Semantic issue search
         </h3>
       </div>
-      <p className="mt-2 text-xs leading-5 text-stone-500">
+      <p className="mt-2 text-sm leading-6 text-stone-700 dark:text-slate-300/90">
         Finds reports by meaning using TF-IDF vectors and cosine similarity, not
         just exact words.
       </p>
@@ -95,16 +95,16 @@ export function SemanticSearch() {
                   <div className="min-w-0 flex-1">
                     <Link
                       href={`/issues/${issue.id}`}
-                      className="truncate text-sm font-semibold text-ink transition hover:text-brand"
+                      className="truncate text-base font-semibold text-ink transition hover:text-brand"
                     >
                       {issue.title}
                     </Link>
-                    <p className="mt-0.5 text-[11px] text-stone-500">
+                    <p className="mt-1 text-xs text-stone-600 dark:text-slate-300/90">
                       {categoryLabels[issue.category]} · {issue.location} ·{" "}
                       {statusLabels[issue.status]}
                     </p>
                   </div>
-                  <span className="rounded-lg bg-brand-soft px-2 py-1 text-[11px] font-bold text-brand">
+                  <span className="rounded-lg bg-brand-soft px-2 py-1 text-xs font-bold text-brand">
                     {Math.round(issue.similarity * 100)}% match
                   </span>
                 </li>

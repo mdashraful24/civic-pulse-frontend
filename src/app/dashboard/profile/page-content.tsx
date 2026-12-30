@@ -209,10 +209,10 @@ export function ProfilePage() {
               </div>
 
               <div className="mt-3">
-                <h2 className="text-xl font-bold tracking-tight text-ink">
+                <h2 className="text-2xl font-semibold tracking-[-0.035em] text-ink">
                   {user.name}
                 </h2>
-                <p className="mt-0.5 flex items-center gap-1.5 text-sm text-stone-500">
+                <p className="mt-1 flex items-center gap-1.5 text-base text-stone-700 dark:text-slate-300/90">
                   <Mail className="h-3.5 w-3.5" />
                   {user.email}
                 </p>
@@ -220,13 +220,13 @@ export function ProfilePage() {
                   <RoleBadge role={user.role} />
                   <UserStatusBadge status={user.status} />
                   {user.emailVerified ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-[11px] font-semibold text-brand ring-1 ring-inset ring-brand/15">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand ring-1 ring-inset ring-brand/15">
                       <CheckCircle2 className="h-3 w-3" />
                       Verified
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-3 text-xs leading-5 text-stone-500">
+                <p className="mt-3 text-sm leading-6 text-stone-700 dark:text-slate-300/90">
                   Your photo and name appear on issues you report or work on.
                   Your email is never shown publicly.
                 </p>
@@ -237,7 +237,7 @@ export function ProfilePage() {
           <section className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
             <div className="flex items-center gap-2">
               <UserRound className="h-4 w-4 text-brand" />
-              <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-stone-500">
+              <h2 className="text-base font-semibold tracking-tight text-ink">
                 Account details
               </h2>
             </div>
@@ -265,11 +265,11 @@ export function ProfilePage() {
           <section className="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6">
             <div className="flex items-center gap-2">
               <KeyRound className="h-4 w-4 text-brand" />
-              <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-stone-500">
+              <h2 className="text-base font-semibold tracking-tight text-ink">
                 Change password
               </h2>
             </div>
-            <p className="mt-2 text-xs leading-5 text-stone-500">
+            <p className="mt-2 text-sm leading-6 text-stone-700 dark:text-slate-300/90">
               Use at least 8 characters with one letter and one number. Changing
               your password signs you out of all devices.
             </p>
@@ -345,7 +345,7 @@ export function ProfilePage() {
               <ShieldCheck className="h-4 w-4" />
               <p className="text-sm font-bold">How your account stays safe</p>
             </div>
-            <ul className="mt-3 space-y-2.5 text-xs leading-5 text-stone-600">
+            <ul className="mt-3 space-y-2.5 text-sm leading-6 text-stone-700 dark:text-slate-300/90">
               <li className="flex gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                 Sessions use httpOnly cookies, never browser storage.
@@ -392,7 +392,7 @@ export function ProfilePage() {
           </Button>
         }
       >
-        <p className="text-sm leading-6 text-stone-600">
+        <p className="text-base leading-7 text-stone-700 dark:text-slate-300/90">
           This removes the photo from your profile and deletes the uploaded
           image.
         </p>
@@ -404,8 +404,10 @@ export function ProfilePage() {
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0">
-      <dt className="text-xs font-medium text-stone-500">{label}</dt>
-      <dd className="max-w-[60%] text-right text-sm font-medium text-ink">
+      <dt className="text-sm font-medium text-stone-600 dark:text-slate-300/90">
+        {label}
+      </dt>
+      <dd className="max-w-[60%] text-right text-base font-medium text-ink">
         {value}
       </dd>
     </div>

@@ -168,7 +168,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto scrollbar-none px-3 pb-4">
-        <p className="px-3 pb-2 pt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-stone-400">
+        <p className="px-3 pb-2 pt-1 text-[0.8rem] font-bold uppercase tracking-widest text-brand">
           Workspace
         </p>
         {items.map((item) => {
@@ -182,10 +182,10 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               key={item.href}
               href={item.href}
               className={cn(
-                "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition",
+                "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.9rem] font-semibold transition",
                 active
-                  ? "bg-brand-soft text-brand before:absolute before:left-0 before:top-1/2 before:h-5 before:w-0.5 before:-translate-y-1/2 before:rounded-r-full before:bg-brand"
-                  : "text-stone-600 hover:bg-ink/5 hover:text-ink",
+                  ? "bg-brand-soft text-brand border-l-2 border-brand"
+                  : "text-slate-600 dark:text-slate-300/80 hover:bg-ink/5 hover:text-ink",
               )}
             >
               <item.icon
@@ -193,7 +193,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
                   "h-4 w-4",
                   active
                     ? "text-brand"
-                    : "text-stone-400 group-hover:text-brand",
+                    : "text-stone-500 group-hover:text-brand",
                 )}
               />
               {item.label}
@@ -204,7 +204,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         {/* <div className="my-3 h-px bg-line" />
         <Link
           href="/issues"
-          className="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-stone-600 transition hover:bg-ink/5 hover:text-ink"
+          className="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-stone-600 transition hover:bg-ink/5 hover:text-ink"
         >
           <ExternalLink className="h-4 w-4 text-stone-400 group-hover:text-brand" />
           Public issue map
@@ -216,7 +216,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           type="button"
           onClick={() => void handleLogout()}
           disabled={loggingOut}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-stone-600 transition hover:bg-rose-50 hover:text-rose-700 disabled:opacity-50 cursor-pointer"
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-red-50 hover:text-red-700 disabled:opacity-50 cursor-pointer"
         >
           <LogOut className="h-4 w-4" />
           {loggingOut ? "Signing out…" : "Sign out"}
@@ -246,7 +246,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       ) : null}
 
       <div className="flex min-h-dvh flex-col lg:pl-72">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-line bg-paper/95 px-4 backdrop-blur-md sm:px-6 lg:px-10">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-line bg-paper/95 pr-4 pl-1 backdrop-blur-md sm:pr-6 sm:pl-3 lg:px-8">
           <div className="flex items-center gap-3">
             <Button
               variant="ghost"
@@ -258,19 +258,21 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               <Menu className="h-5 w-5" />
             </Button>
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-400">
+              <p className="text-[0.8rem] font-bold uppercase tracking-[0.16em] text-brand">
                 CivicPulse workspace
               </p>
-              <h1 className="text-sm font-bold text-ink">{current?.label}</h1>
+              <h1 className="text-base font-semibold tracking-tight text-ink">
+                {current?.label}
+              </h1>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
             <Link
               href="/issues"
-              className="hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-stone-500 transition hover:bg-ink/5 hover:text-ink sm:flex"
+              className="hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-[0.9rem] font-semibold transition hover:bg-ink/5 hover:text-ink sm:flex"
             >
-              <ExternalLink className="h-3.5 w-3.5" />
+              <ExternalLink className="h-4 w-4" />
               Public map
             </Link>
             <ThemeToggle />
@@ -286,7 +288,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main className="mx-auto w-full flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
           {children}
         </main>
       </div>

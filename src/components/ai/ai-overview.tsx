@@ -21,7 +21,7 @@ export function AIOverview() {
       <section className="overflow-hidden rounded-2xl border border-brand/15 bg-linear-to-br from-brand-soft/80 to-surface p-5 shadow-sm sm:p-6">
         <div className="flex items-center gap-2 text-brand">
           <BrainCircuit className="h-4 w-4" />
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em]">
+          <p className="text-xs font-bold uppercase tracking-[0.16em]">
             AI workspace
           </p>
         </div>
@@ -63,7 +63,7 @@ export function AIOverview() {
                   className="rounded-xl border border-line bg-surface/80 p-3.5"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold text-ink">
+                    <p className="text-base font-semibold text-ink">
                       {capability.name}
                     </p>
                     {capability.advanced ? (
@@ -72,7 +72,7 @@ export function AIOverview() {
                       </Badge>
                     ) : null}
                   </div>
-                  <p className="mt-1.5 text-[11px] leading-5 text-stone-500">
+                  <p className="mt-1.5 text-sm leading-6 text-stone-700 dark:text-slate-300/90">
                     {capability.description}
                   </p>
                 </div>

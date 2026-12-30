@@ -53,7 +53,7 @@ export function ActivityPage() {
             <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-line bg-stone-50/80 text-[11px] font-bold uppercase tracking-[0.12em] text-stone-500">
+                  <thead className="border-b border-line bg-stone-50/80 text-xs font-bold uppercase tracking-[0.14em] text-brand">
                     <tr>
                       <th className="px-5 py-3">Action</th>
                       <th className="px-4 py-3">Actor</th>
@@ -72,20 +72,20 @@ export function ActivityPage() {
                           <p className="font-medium text-ink">
                             {item.actor.name}
                           </p>
-                          <p className="text-[11px] text-stone-500">
+                          <p className="text-xs text-stone-600 dark:text-slate-300/90">
                             {item.actor.email}
                           </p>
                         </td>
-                        <td className="px-4 py-3 text-xs text-stone-600">
+                        <td className="px-4 py-3 text-sm text-stone-700 dark:text-slate-300/90">
                           {item.targetType}
                           {item.targetId
                             ? ` · ${item.targetId.slice(0, 8)}`
                             : ""}
                         </td>
-                        <td className="px-4 py-3 text-[11px] text-stone-500">
+                        <td className="px-4 py-3 text-xs text-stone-600 dark:text-slate-300/90">
                           {item.metadata ? JSON.stringify(item.metadata) : "—"}
                         </td>
-                        <td className="px-5 py-3 text-xs text-stone-600">
+                        <td className="px-5 py-3 text-sm text-stone-700 dark:text-slate-300/90">
                           {formatDateTime(item.createdAt)}
                         </td>
                       </tr>

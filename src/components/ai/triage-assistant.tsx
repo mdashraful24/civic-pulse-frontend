@@ -59,11 +59,11 @@ export function TriageAssistant() {
     <section className="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6">
       <div className="flex items-center gap-2">
         <Sparkles className="h-4 w-4 text-brand" />
-        <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-stone-500">
+        <h3 className="text-lg font-semibold tracking-tight text-ink">
           Structured triage assistant
         </h3>
       </div>
-      <p className="mt-2 text-xs leading-5 text-stone-500">
+      <p className="mt-2 text-sm leading-6 text-stone-700 dark:text-slate-300/90">
         One request runs categorization, urgency scoring, summarization and
         duplicate detection, then returns validated suggested actions.
       </p>
@@ -150,10 +150,10 @@ export function TriageAssistant() {
 
           <div className="mt-5 grid gap-4 sm:grid-cols-3">
             <ResultCard label="Suggested category">
-              <p className="text-sm font-bold text-ink">
+              <p className="text-base font-semibold text-ink">
                 {categoryLabels[result.category.category]}
               </p>
-              <p className="mt-1 text-[11px] text-stone-500">
+              <p className="mt-1 text-xs text-stone-600 dark:text-slate-300/90">
                 {Math.round(result.category.confidence * 100)}% confidence ·{" "}
                 {result.category.rationale}
               </p>
@@ -161,29 +161,29 @@ export function TriageAssistant() {
             <ResultCard label="Suggested priority">
               <div className="flex flex-wrap items-center gap-2">
                 <PriorityBadge priority={result.priority.priority} />
-                <span className="text-xs font-semibold text-stone-500">
+                <span className="text-sm font-semibold text-stone-600 dark:text-slate-300/90">
                   {result.priority.urgencyScore}/100 urgency
                 </span>
               </div>
-              <p className="mt-1 text-[11px] text-stone-500">
+              <p className="mt-1 text-xs text-stone-600 dark:text-slate-300/90">
                 {result.priority.reasons[0]}
               </p>
             </ResultCard>
             <ResultCard label="Overall confidence">
-              <p className="text-sm font-bold text-ink">
+              <p className="text-base font-semibold text-ink">
                 {Math.round(result.confidence * 100)}%
               </p>
-              <p className="mt-1 text-[11px] text-stone-500">
+              <p className="mt-1 text-xs text-stone-600 dark:text-slate-300/90">
                 Across all triage steps
               </p>
             </ResultCard>
           </div>
 
           <div className="mt-4 rounded-xl border border-line bg-surface-muted p-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-stone-500">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">
               AI summary
             </p>
-            <p className="mt-2 text-sm leading-6 text-stone-700">
+            <p className="mt-2 text-base leading-7 text-stone-700 dark:text-slate-300/90">
               {result.summary.summary}
             </p>
             {result.summary.keyPoints.length > 0 ? (
@@ -202,7 +202,7 @@ export function TriageAssistant() {
 
           {result.duplicates.length > 0 ? (
             <div className="mt-4">
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-stone-500">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">
                 Possible duplicates
               </p>
               <ul className="mt-2 divide-y divide-line/70">
@@ -215,7 +215,7 @@ export function TriageAssistant() {
                       {issue.title}
                     </Link>
                     <StatusBadge status={issue.status} />
-                    <span className="text-[11px] font-bold text-brand">
+                    <span className="text-xs font-bold text-brand">
                       {Math.round(issue.similarity * 100)}%
                     </span>
                   </li>
@@ -226,7 +226,7 @@ export function TriageAssistant() {
 
           {result.actions.length > 0 ? (
             <div className="mt-4">
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-stone-500">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">
                 Suggested actions
               </p>
               <ul className="mt-2 space-y-2">
@@ -238,10 +238,10 @@ export function TriageAssistant() {
                     <Badge className="w-fit bg-brand-soft text-brand ring-brand/15">
                       {actionLabels[action.type]}
                     </Badge>
-                    <span className="min-w-0 flex-1 text-[13px] font-semibold text-ink">
+                    <span className="min-w-0 flex-1 text-sm font-semibold text-ink">
                       {action.value}
                     </span>
-                    <span className="text-[11px] text-stone-500">
+                    <span className="text-xs text-stone-600 dark:text-slate-300/90">
                       {action.reason}
                     </span>
                   </li>
@@ -264,7 +264,7 @@ function ResultCard({
 }) {
   return (
     <div className="rounded-xl border border-line bg-surface-muted p-3.5">
-      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-stone-500">
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">
         {label}
       </p>
       <div className="mt-2">{children}</div>

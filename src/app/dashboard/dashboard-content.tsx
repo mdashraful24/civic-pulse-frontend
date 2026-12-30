@@ -73,16 +73,17 @@ export function DashboardContent() {
 
   return (
     <div className="mx-auto w-full space-y-6">
-      <section className="overflow-hidden rounded-2xl bg-brand-solid px-4 py-6 text-white shadow-lg shadow-brand/15 sm:rounded-3xl sm:px-8 sm:py-8">
+      {/* Dashboard content */}
+      <section className="overflow-hidden rounded-2xl bg-brand-solid px-5 py-7 text-white shadow-lg shadow-brand/15 sm:rounded-3xl sm:px-8 sm:py-10">
         <div className="flex flex-col gap-5 sm:gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/60 sm:text-[11px]">
+          <div>
+            <p className="text-[0.8rem] font-bold uppercase tracking-[0.16em] text-white/85">
               {copy.eyebrow}
             </p>
-            <h2 className="mt-2 text-2xl font-semibold leading-tight tracking-[-0.04em] sm:text-3xl sm:leading-tight lg:text-4xl">
+            <h2 className="mt-2 text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl lg:text-5xl">
               {copy.title}
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-white/70 sm:mt-3">
+            <p className="mt-3 text-[1.05rem] leading-relaxed text-white/90 sm:text-lg">
               {copy.description}
             </p>
           </div>
@@ -153,7 +154,7 @@ export function DashboardContent() {
       </section>
 
       {statsQuery.isError ? (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-700">
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">
           <p className="font-semibold">Dashboard statistics could not load.</p>
           <p className="mt-1">{getApiErrorMessage(statsQuery.error)}</p>
           <Button
@@ -167,7 +168,8 @@ export function DashboardContent() {
         </div>
       ) : null}
 
-      <div className="grid min-w-0 gap-2.5 sm:gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      {/* Dashboard stats */}
+      <div className="grid min-w-0 gap-3 sm:gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Total issues"
           value={stats?.total ?? 0}
@@ -209,14 +211,15 @@ export function DashboardContent() {
         />
       </div>
 
-      <div className="grid min-w-0 gap-4 lg:grid-cols-[1.45fr_1fr]">
+      <div className="grid min-w-0 gap-5 lg:grid-cols-[1.45fr_1fr]">
+        {/* Recent activity */}
         <section className="min-w-0 rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5 lg:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-stone-500 sm:text-[11px]">
+              <p className="text-[0.8rem] font-bold uppercase tracking-widest text-brand">
                 Recent activity
               </p>
-              <h3 className="mt-1 text-base font-bold tracking-tight text-ink sm:text-lg">
+              <h3 className="mt-2 text-lg font-semibold tracking-tight text-ink sm:text-xl">
                 Latest reports
               </h3>
             </div>
@@ -228,13 +231,13 @@ export function DashboardContent() {
                     ? "/dashboard/assigned"
                     : "/dashboard/manage"
               }
-              className="text-xs font-semibold text-brand hover:text-brand-dark"
+              className="text-sm font-semibold text-brand hover:text-brand-dark"
             >
               View all →
             </Link>
           </div>
 
-          <div className="mt-3 sm:mt-4">
+          <div className="mt-3 sm:mt-5">
             {statsQuery.isLoading ? (
               <div className="space-y-2.5 sm:space-y-3">
                 {[0, 1, 2, 3].map((item) => (
@@ -251,10 +254,10 @@ export function DashboardContent() {
                   >
                     <CategoryTile category={issue.category} />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-ink transition group-hover:text-brand">
+                      <p className="truncate text-[1rem] font-semibold text-ink transition group-hover:text-brand">
                         {issue.title}
                       </p>
-                      <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-stone-500">
+                      <p className="mt-1 flex items-center gap-1.5 text-[0.9rem] text-slate-700 dark:text-slate-300/90">
                         <span className="truncate">{issue.location}</span>
                         <span className="hidden xs:inline">·</span>
                         <span className="hidden xs:inline">
@@ -293,12 +296,13 @@ export function DashboardContent() {
           </div>
         </section>
 
+        {/* Status Breakdown */}
         <div className="min-w-0 space-y-3 sm:space-y-4">
           <section className="min-w-0 rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5 lg:p-6">
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-stone-500 sm:text-[11px]">
+            <p className="text-[0.8rem] font-bold uppercase tracking-widest text-brand">
               Status breakdown
             </p>
-            <div className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-stone-100 sm:mt-4">
+            <div className="mt-3 flex h-3 overflow-hidden rounded-full bg-stone-100 sm:mt-4">
               <div
                 className="bg-amber-400"
                 style={{ width: `${percentage(stats?.pending ?? 0)}%` }}
@@ -334,16 +338,17 @@ export function DashboardContent() {
             </div>
           </section>
 
+          {/* High-priority reports */}
           <section className="min-w-0 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 sm:p-5">
             <div className="flex items-start gap-2.5 sm:gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700 sm:h-10 sm:w-10">
                 <AlertTriangle className="h-4 w-4 sm:h-5 sm:w-5" />
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-bold text-amber-900">
+                <p className="text-[1rem] font-semibold text-amber-900">
                   {formatNumber(stats?.highPriority ?? 0)} high-priority reports
                 </p>
-                <p className="mt-1 text-xs leading-5 text-amber-800/80">
+                <p className="mt-1 text-[0.9rem] leading-6 text-amber-800">
                   These need a faster response. Review them before they age.
                 </p>
                 <Link
@@ -354,7 +359,7 @@ export function DashboardContent() {
                         ? "/dashboard/assigned"
                         : "/dashboard/my-issues"
                   }
-                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 hover:underline"
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-amber-900 hover:underline"
                 >
                   Review reports
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -363,11 +368,12 @@ export function DashboardContent() {
             </div>
           </section>
 
+          {/* Good to know */}
           <section className="min-w-0 rounded-2xl border border-line bg-surface-muted p-4 sm:p-5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-stone-500 sm:text-[11px]">
+            <p className="text-[0.8rem] font-bold uppercase tracking-widest text-brand">
               Good to know
             </p>
-            <p className="mt-2 text-xs leading-5 text-stone-600">
+            <p className="mt-1 text-sm dark:text-slate-300/90">
               Every status change is recorded on the public timeline, so
               residents always know what happened and when.
             </p>
@@ -393,11 +399,11 @@ function BreakdownRow({
   return (
     <div className="flex items-center gap-2.5">
       <span className={cn("h-2 w-2 rounded-full", dot)} />
-      <span className="flex-1 text-xs font-medium text-stone-600">{label}</span>
-      <span className="text-xs font-bold text-ink">{value}</span>
-      <span className="w-9 text-right text-[11px] text-stone-400">
-        {percent}%
+      <span className="flex-1 text-[0.9rem] font-medium text-slate-700 dark:text-slate-300/90">
+        {label}
       </span>
+      <span className="text-[1rem] font-semibold text-ink">{value}</span>
+      <span className="w-9 text-right text-[0.9rem] text-slate-700 dark:text-slate-300/90">{percent}%</span>
     </div>
   );
 }

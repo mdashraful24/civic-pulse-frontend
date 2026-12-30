@@ -83,7 +83,7 @@ export function AdminUserControls({ user }: { user: AdminUser }) {
   });
 
   if (currentUser?.id === user.id) {
-    return <span className="text-[11px] text-stone-400">You</span>;
+    return <span className="text-xs font-medium text-stone-500">You</span>;
   }
 
   const busy =
@@ -213,7 +213,7 @@ export function AdminUserControls({ user }: { user: AdminUser }) {
         }
       >
         {pendingAction === "delete" ? (
-          <p className="text-sm leading-6 text-stone-600">
+          <p className="text-base leading-7 text-stone-700 dark:text-slate-300/90">
             The account will be marked deleted and all active sessions revoked.
             This cannot be undone from this screen.
           </p>
@@ -227,7 +227,7 @@ export function AdminUserControls({ user }: { user: AdminUser }) {
         {pendingAction === "reset" ? (
           temporaryPassword ? (
             <div className="space-y-2">
-              <p className="text-sm text-stone-600">
+              <p className="text-base text-stone-700 dark:text-slate-300/90">
                 Copy this temporary password now. It will not be shown again.
               </p>
               <code className="block break-all rounded-xl bg-stone-100 p-3 text-sm font-semibold text-ink">
@@ -235,7 +235,7 @@ export function AdminUserControls({ user }: { user: AdminUser }) {
               </code>
             </div>
           ) : (
-            <p className="text-sm leading-6 text-stone-600">
+            <p className="text-base leading-7 text-stone-700 dark:text-slate-300/90">
               A temporary password will replace the current one and sign the
               user out everywhere.
             </p>

@@ -49,25 +49,27 @@ function FlagCard({ flag }: { flag: ModerationFlag }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h3 className="font-semibold text-ink">{flag.issue.title}</h3>
-            <span className="rounded-lg bg-amber-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-700">
+            <h3 className="text-lg font-semibold tracking-tight text-ink">
+              {flag.issue.title}
+            </h3>
+            <span className="rounded-lg bg-amber-50 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-amber-700">
               {flag.status}
             </span>
           </div>
-          <p className="mt-1 text-xs text-stone-500">
+          <p className="mt-1 text-sm text-stone-600 dark:text-slate-300/90">
             {categoryLabels[flag.issue.category]} ·{" "}
             {flag.issue.moderationStatus} · reported by {flag.reporter.name} ·{" "}
             {formatDateTime(flag.createdAt)}
           </p>
         </div>
         {flag.issue.moderationStatus === "HIDDEN" ? (
-          <span className="inline-flex items-center gap-1 rounded-lg bg-rose-50 px-2 py-1 text-[11px] font-semibold text-rose-700">
+          <span className="inline-flex items-center gap-1 rounded-lg bg-rose-50 px-2 py-1 text-xs font-semibold text-rose-700">
             <EyeOff className="h-3.5 w-3.5" /> Hidden
           </span>
         ) : null}
       </div>
 
-      <blockquote className="mt-3 rounded-xl bg-stone-50 p-3 text-sm leading-6 text-stone-700">
+      <blockquote className="mt-3 rounded-xl bg-stone-50 p-4 text-base leading-7 text-stone-700 dark:bg-stone-100 dark:text-slate-300/90">
         “{flag.reason}”
       </blockquote>
 
