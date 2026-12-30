@@ -247,11 +247,11 @@ export const api = {
     },
     me: () => request<AuthUser>("/auth/me"),
     googleStatus: () => request<GoogleStatus>("/auth/google/status"),
-    googleIdToken: (idToken: string) =>
+    googleAccessToken: (accessToken: string) =>
       unwrap(
         request<AuthUser>("/auth/google", {
           method: "POST",
-          body: { idToken },
+          body: { accessToken },
           skipRefresh: true,
         }),
       ),

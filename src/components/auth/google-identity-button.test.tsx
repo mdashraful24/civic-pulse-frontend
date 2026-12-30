@@ -5,44 +5,29 @@ import { GoogleIdentityButton } from "@/components/auth/google-identity-button";
 const mocks = vi.hoisted(() => ({
   success: vi.fn(),
   error: vi.fn(),
-  renderOptions: vi.fn(),
+  login: vi.fn(),
+  options: vi.fn(),
 }));
 
 vi.mock("@react-oauth/google", () => ({
-  GoogleLogin: ({
-    onSuccess,
-    onError,
-    theme,
-    shape,
-    logo_alignment,
-    width,
-  }: {
-    onSuccess: (response: { credential?: string }) => void;
+  useGoogleLogin: (options: {
+    onSuccess: (response: { access_token: string }) => void;
     onError: () => void;
-    theme: string;
-    shape: string;
-    logo_alignment: string;
-    width: number;
+    onNonOAuthError: (error: { type: string }) => void;
+    scope: string;
   }) => {
-    mocks.renderOptions({ theme, shape, logo_alignment, width });
-    return (
-      <>
-        <button
-          type="button"
-          onClick={() => onSuccess({ credential: "id-token" })}
-        >
-          Google success
-        </button>
-        <button type="button" onClick={() => onSuccess({})}>
-          Google missing credential
-        </button>
-        <button type="button" onClick={onError}>
-          Google error
-        </button>
-      </>
-    );
+    mocks.options(options);
+    return mocks.login;
   },
 }));
+
+const getLoginOptions = () =>
+  mocks.options.mock.calls.at(-1)?.[0] as {
+    onSuccess: (response: { access_token: string }) => void;
+    onError: () => void;
+    onNonOAuthError: (error: { type: string }) => void;
+    scope: string;
+  };
 
 describe("GoogleIdentityButton", () => {
   beforeEach(() => {
@@ -50,51 +35,52 @@ describe("GoogleIdentityButton", () => {
     mocks.success.mockResolvedValue(undefined);
   });
 
-  it("uses approved rectangular Google styling", () => {
+  it("renders a custom popup sign-in button", () => {
     render(
       <GoogleIdentityButton onSuccess={mocks.success} onError={mocks.error} />,
     );
 
-    expect(mocks.renderOptions).toHaveBeenCalledWith(
-      expect.objectContaining({
-        theme: "outline",
-        shape: "rectangular",
-        logo_alignment: "left",
-        width: 320,
-      }),
-    );
+    expect(
+      screen.getByRole("button", { name: "Continue with Google" }),
+    ).toBeVisible();
+    expect(getLoginOptions().scope).toBe("openid email profile");
   });
 
-  it("sends the Google credential to the success handler", async () => {
-    render(
-      <GoogleIdentityButton onSuccess={mocks.success} onError={mocks.error} />,
-    );
-
-    fireEvent.click(screen.getByRole("button", { name: "Google success" }));
-
-    await waitFor(() => expect(mocks.success).toHaveBeenCalledWith("id-token"));
-  });
-
-  it("reports a missing credential", () => {
+  it("opens the popup and sends its access token to the success handler", async () => {
     render(
       <GoogleIdentityButton onSuccess={mocks.success} onError={mocks.error} />,
     );
 
     fireEvent.click(
-      screen.getByRole("button", { name: "Google missing credential" }),
+      screen.getByRole("button", { name: "Continue with Google" }),
     );
+    expect(mocks.login).toHaveBeenCalled();
+    getLoginOptions().onSuccess({ access_token: "popup-access-token" });
 
-    expect(mocks.error).toHaveBeenCalled();
-    expect(mocks.success).not.toHaveBeenCalled();
+    await waitFor(() =>
+      expect(mocks.success).toHaveBeenCalledWith("popup-access-token"),
+    );
   });
 
-  it("reports Google SDK failures", () => {
+  it("reports Google popup failures", () => {
     render(
       <GoogleIdentityButton onSuccess={mocks.success} onError={mocks.error} />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Google error" }));
+    getLoginOptions().onError();
 
     expect(mocks.error).toHaveBeenCalled();
+  });
+
+  it("explains popup configuration failures", () => {
+    render(
+      <GoogleIdentityButton onSuccess={mocks.success} onError={mocks.error} />,
+    );
+
+    getLoginOptions().onNonOAuthError({ type: "popup_failed_to_open" });
+
+    expect(mocks.error).toHaveBeenCalledWith(
+      expect.stringContaining("authorized JavaScript origin"),
+    );
   });
 });

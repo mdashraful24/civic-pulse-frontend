@@ -18,7 +18,7 @@ type AuthContextValue = {
   user: AuthUser | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<AuthUser>;
-  googleLogin: (idToken: string) => Promise<AuthUser>;
+  googleLogin: (accessToken: string) => Promise<AuthUser>;
   logout: () => Promise<void>;
   setUser: (user: AuthUser | null) => void;
 };
@@ -62,8 +62,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const googleLogin = useCallback(
-    async (idToken: string) => {
-      const nextUser = await api.auth.googleIdToken(idToken);
+    async (accessToken: string) => {
+      const nextUser = await api.auth.googleAccessToken(accessToken);
       queryClient.clear();
       setUser(nextUser);
       return nextUser;

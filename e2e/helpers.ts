@@ -120,12 +120,12 @@ export async function mockApi(
   {
     authenticated = false,
     googleEnabled = false,
-    googleIdTokenEnabled = false,
+    googlePopupEnabled = false,
     googleRedirectEnabled = googleEnabled,
   }: {
     authenticated?: boolean;
     googleEnabled?: boolean;
-    googleIdTokenEnabled?: boolean;
+    googlePopupEnabled?: boolean;
     googleRedirectEnabled?: boolean;
   } = {},
 ) {
@@ -151,8 +151,8 @@ export async function mockApi(
 
     if (url.includes("/auth/google/status")) {
       await fulfill({
-        enabled: googleEnabled || googleIdTokenEnabled || googleRedirectEnabled,
-        idTokenEnabled: googleIdTokenEnabled,
+        enabled: googleEnabled || googlePopupEnabled || googleRedirectEnabled,
+        popupEnabled: googlePopupEnabled,
         redirectEnabled: googleRedirectEnabled,
       });
       return;

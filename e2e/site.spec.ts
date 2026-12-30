@@ -128,26 +128,24 @@ test("login page renders the sign-in form", async ({ page }) => {
 });
 
 test("login page offers Google sign-in when enabled", async ({ page }) => {
-  await mockApi(page, { googleEnabled: true });
+  await mockApi(page, { googlePopupEnabled: true });
   await page.goto("/login");
 
-  const googleLink = page.getByRole("link", {
+  const googleButton = page.getByRole("button", {
     name: "Continue with Google",
   });
-  await expect(googleLink).toBeVisible();
-  await expect(googleLink).toHaveAttribute("href", "/api/auth/google");
+  await expect(googleButton).toBeVisible();
 });
 
-test("login page omits the default Google button without redirect support", async ({
+test("login page omits Google sign-in when it is disabled", async ({
   page,
 }) => {
-  await mockApi(page, { googleIdTokenEnabled: true });
+  await mockApi(page);
   await page.goto("/login");
 
   await expect(
-    page.getByRole("link", { name: "Continue with Google" }),
+    page.getByRole("button", { name: "Continue with Google" }),
   ).toHaveCount(0);
-  await expect(page.getByRole("button", { name: /Google/i })).toHaveCount(0);
 });
 
 test("Google completion page reports callback failures", async ({ page }) => {

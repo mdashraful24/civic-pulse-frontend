@@ -16,7 +16,7 @@ import { AuthShell } from "@/components/auth/auth-shell";
 import { GoogleIdentityButton } from "@/components/auth/google-identity-button";
 import { useAuth } from "@/components/auth-provider";
 import { GoogleAuthProvider } from "@/components/google-auth-provider";
-import { Button, buttonStyles } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { FormField, Input } from "@/components/ui/field";
 import { api, getApiErrorMessage } from "@/lib/api";
 import type { GoogleStatus, Role } from "@/lib/types";
@@ -70,13 +70,9 @@ export default function LoginPage() {
       .catch(() => setGoogleStatus(null));
   }, []);
 
-  const googleIdTokenEnabled = Boolean(
-    googleStatus?.idTokenEnabled && process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID,
+  const googlePopupEnabled = Boolean(
+    googleStatus?.popupEnabled && process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID,
   );
-  const googleRedirectEnabled = Boolean(
-    googleStatus?.redirectEnabled ?? googleStatus?.enabled,
-  );
-  const googleEnabled = googleIdTokenEnabled || googleRedirectEnabled;
 
   useEffect(() => {
     setEmail("");
@@ -115,25 +111,27 @@ export default function LoginPage() {
     }
   };
 
-  const signInWithGoogle = async (idToken: string) => {
+  const signInWithGoogle = async (accessToken: string) => {
     setFormError("");
     setPending("google");
 
     try {
-      const nextUser = await googleLogin(idToken);
+      const nextUser = await googleLogin(accessToken);
       toast.success(`Welcome back, ${nextUser.name.split(" ")[0]}.`);
       router.push("/dashboard");
     } catch (error) {
-      setFormError(getApiErrorMessage(error));
-      toast.error("Google sign-in failed. Please try again.");
+      const message = getApiErrorMessage(error);
+      setFormError(message);
+      toast.error(message);
     } finally {
       setPending(null);
     }
   };
 
-  const handleGoogleError = () => {
-    setFormError("Google sign-in failed. Please try again.");
-    toast.error("Google sign-in failed. Please try again.");
+  const handleGoogleError = (message?: string) => {
+    const errorMessage = message ?? "Google sign-in failed. Please try again.";
+    setFormError(errorMessage);
+    toast.error(errorMessage);
   };
 
   return (
@@ -230,7 +228,7 @@ export default function LoginPage() {
 
         <Button
           type="submit"
-          size="lg"
+          size="md"
           loading={pending === "form"}
           disabled={pending !== null}
           className="mt-3 w-full cursor-pointer"
@@ -254,7 +252,7 @@ export default function LoginPage() {
               <Button
                 key={item.role}
                 variant="outline"
-                size="sm"
+                size="md"
                 loading={pending === item.role}
                 disabled={pending !== null}
                 onClick={() =>
@@ -278,7 +276,7 @@ export default function LoginPage() {
         </div>
       ) : null}
 
-      {googleEnabled ? (
+      {googlePopupEnabled ? (
         <div className="mt-6">
           <div className="flex items-center gap-3">
             <span className="h-px flex-1 bg-line" />
@@ -287,27 +285,13 @@ export default function LoginPage() {
             </span>
             <span className="h-px flex-1 bg-line" />
           </div>
-          {googleIdTokenEnabled ? (
-            <GoogleAuthProvider>
-              <GoogleIdentityButton
-                disabled={pending !== null}
-                onSuccess={(idToken) => void signInWithGoogle(idToken)}
-                onError={handleGoogleError}
-              />
-            </GoogleAuthProvider>
-          ) : (
-            <a
-              href="/api/auth/google"
-              className={buttonStyles({
-                variant: "outline",
-                size: "lg",
-                className: `mt-3 w-full ${pending !== null ? "pointer-events-none opacity-50" : ""}`,
-              })}
-            >
-              <span className="text-base font-bold text-[#4285F4]">G</span>
-              Continue with Google
-            </a>
-          )}
+          <GoogleAuthProvider>
+            <GoogleIdentityButton
+              disabled={pending !== null}
+              onSuccess={(accessToken) => void signInWithGoogle(accessToken)}
+              onError={handleGoogleError}
+            />
+          </GoogleAuthProvider>
         </div>
       ) : null}
     </AuthShell>

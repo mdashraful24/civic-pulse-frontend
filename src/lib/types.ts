@@ -28,8 +28,8 @@ export type AuthUser = {
 
 export type GoogleStatus = {
   enabled: boolean;
-  idTokenEnabled?: boolean;
-  redirectEnabled?: boolean;
+  popupEnabled: boolean;
+  redirectEnabled: boolean;
 };
 
 export type AdminUser = Omit<AuthUser, "updatedAt"> & {
