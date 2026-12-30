@@ -212,7 +212,7 @@ export function ProfilePage() {
                 <h2 className="text-2xl font-semibold tracking-[-0.035em] text-ink">
                   {user.name}
                 </h2>
-                <p className="mt-1 flex items-center gap-1.5 text-base text-stone-700 dark:text-slate-300/90">
+                <p className="mt-1 flex items-center gap-1.5 text-base text-slate-700 dark:text-slate-300/90">
                   <Mail className="h-3.5 w-3.5" />
                   {user.email}
                 </p>
@@ -226,7 +226,7 @@ export function ProfilePage() {
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-3 text-sm leading-6 text-stone-700 dark:text-slate-300/90">
+                <p className="mt-3 text-[0.95rem] leading-6 dark:text-slate-300/90">
                   Your photo and name appear on issues you report or work on.
                   Your email is never shown publicly.
                 </p>
@@ -265,16 +265,16 @@ export function ProfilePage() {
           <section className="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6">
             <div className="flex items-center gap-2">
               <KeyRound className="h-4 w-4 text-brand" />
-              <h2 className="text-base font-semibold tracking-tight text-ink">
+              <h2 className="text-lg font-semibold tracking-tight text-ink">
                 Change password
               </h2>
             </div>
-            <p className="mt-2 text-sm leading-6 text-stone-700 dark:text-slate-300/90">
+            <p className="mt-2 text-[1rem] leading-6 dark:text-slate-300/90">
               Use at least 8 characters with one letter and one number. Changing
               your password signs you out of all devices.
             </p>
 
-            <form className="mt-4 grid gap-4" onSubmit={submitPassword}>
+            <form className="mt-5 grid gap-4" onSubmit={submitPassword}>
               <FormField
                 label="New password"
                 htmlFor="newPassword"
@@ -296,7 +296,7 @@ export function ProfilePage() {
                   <button
                     type="button"
                     onClick={() => setShowPasswords((current) => !current)}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-stone-400 transition hover:bg-stone-100 hover:text-ink"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 hover:text-ink"
                     aria-label={
                       showPasswords ? "Hide passwords" : "Show passwords"
                     }
@@ -333,7 +333,7 @@ export function ProfilePage() {
                 </div>
               ) : null}
 
-              <Button type="submit" loading={changing} className="w-full mt-3">
+              <Button type="submit" loading={changing} className="w-full mt-5 cursor-pointer">
                 <ShieldCheck className="h-4 w-4" />
                 Update password
               </Button>
@@ -343,18 +343,18 @@ export function ProfilePage() {
           <section className="rounded-2xl border border-brand/15 bg-brand-soft/60 p-5">
             <div className="flex items-center gap-2 text-brand">
               <ShieldCheck className="h-4 w-4" />
-              <p className="text-sm font-bold">How your account stays safe</p>
+              <p className="font-bold">How your account stays safe</p>
             </div>
-            <ul className="mt-3 space-y-2.5 text-sm leading-6 text-stone-700 dark:text-slate-300/90">
-              <li className="flex gap-2">
+            <ul className="mt-3 space-y-2.5 text-[1rem] leading-6 dark:text-slate-300/90">
+              <li className="flex items-center gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                 Sessions use httpOnly cookies, never browser storage.
               </li>
-              <li className="flex gap-2">
+              <li className="flex items-center gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                 Refreshing a session never exposes your tokens to page scripts.
               </li>
-              <li className="flex gap-2">
+              <li className="flex items-center gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                 Changing your password revokes every existing session.
               </li>
@@ -392,7 +392,7 @@ export function ProfilePage() {
           </Button>
         }
       >
-        <p className="text-base leading-7 text-stone-700 dark:text-slate-300/90">
+        <p className="text-base leading-7 text-slate-700 dark:text-slate-300/90">
           This removes the photo from your profile and deletes the uploaded
           image.
         </p>
@@ -404,7 +404,7 @@ export function ProfilePage() {
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0">
-      <dt className="text-sm font-medium text-stone-600 dark:text-slate-300/90">
+      <dt className="text-sm font-medium text-slate-600 dark:text-slate-300/90">
         {label}
       </dt>
       <dd className="max-w-[60%] text-right text-base font-medium text-ink">

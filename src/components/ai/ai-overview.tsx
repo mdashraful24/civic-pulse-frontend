@@ -47,11 +47,11 @@ export function AIOverview() {
                 <Sparkles className="h-3 w-3" />
                 Provider: {capabilities.data.provider}
               </Badge>
-              <Badge className="bg-surface text-slate-600 ring-line text-[0.85rem]">
+              <Badge className="bg-surface dark:text-slate-300/90 ring-line text-[0.85rem]">
                 {capabilities.data.usage.remaining}/
                 {capabilities.data.usage.limit} requests left today
               </Badge>
-              <Badge className="bg-surface text-slate-600 ring-line text-[0.85rem]">
+              <Badge className="bg-surface dark:text-slate-300/90 ring-line text-[0.85rem]">
                 Caching {capabilities.data.cachingEnabled ? "on" : "off"}
               </Badge>
             </div>
