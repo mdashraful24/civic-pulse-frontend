@@ -220,7 +220,6 @@ export default function RegisterPage() {
             placeholder="Your full name"
             maxLength={80}
             disabled={loading}
-            className="placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
           />
         </FormField>
 
@@ -239,7 +238,6 @@ export default function RegisterPage() {
             placeholder="you@example.com"
             maxLength={254}
             disabled={loading}
-            className="placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
           />
         </FormField>
 
@@ -258,7 +256,7 @@ export default function RegisterPage() {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Create a strong password"
-              className="pr-11 placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
+              className="pr-11"
               maxLength={128}
               disabled={loading}
             />
@@ -293,7 +291,6 @@ export default function RegisterPage() {
             placeholder="Repeat your password"
             maxLength={128}
             disabled={loading}
-            className="placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
           />
         </FormField>
 

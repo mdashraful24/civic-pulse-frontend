@@ -161,7 +161,6 @@ export default function VerifyEmailPage() {
             placeholder="you@example.com"
             maxLength={254}
             disabled={loading || resending}
-            className="placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
           />
         </FormField>
 
@@ -184,7 +183,7 @@ export default function VerifyEmailPage() {
                 setOtp(event.target.value.replace(/\D/g, "").slice(0, 6))
               }
               placeholder="000000"
-              className="pl-10 text-center font-mono text-lg tracking-[0.4em] placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
+              className="pl-10 text-center font-mono text-lg tracking-[0.4em]"
               disabled={loading || resending}
             />
           </div>

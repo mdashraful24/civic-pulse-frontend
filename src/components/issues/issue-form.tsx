@@ -6,7 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import type { ZodError } from "zod";
 import { Button } from "@/components/ui/button";
-import { FormField, Input, Select, Textarea } from "@/components/ui/field";
+import { CustomSelect } from "@/components/ui/custom-select";
+import { FormField, Input, Textarea } from "@/components/ui/field";
 import { api, getApiErrorMessage } from "@/lib/api";
 import {
   CATEGORY_OPTIONS,
@@ -169,19 +170,13 @@ export function IssueForm({
           error={errors.category}
           required
         >
-          <Select
-            id="category"
+          <CustomSelect<IssueCategory>
             value={category}
-            onChange={(event) =>
-              setCategory(event.target.value as IssueCategory)
-            }
-          >
-            {CATEGORY_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </Select>
+            onChange={(value) => {
+              if (value) setCategory(value);
+            }}
+            options={CATEGORY_OPTIONS}
+          />
         </FormField>
 
         <FormField
@@ -190,20 +185,14 @@ export function IssueForm({
           error={errors.priority}
           hint={mode === "edit" ? "Managed by an administrator" : undefined}
         >
-          <Select
-            id="priority"
+          <CustomSelect<IssuePriority>
             value={priority}
-            onChange={(event) =>
-              setPriority(event.target.value as IssuePriority)
-            }
+            onChange={(value) => {
+              if (value) setPriority(value);
+            }}
             disabled={mode === "edit"}
-          >
-            {PRIORITY_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </Select>
+            options={PRIORITY_OPTIONS}
+          />
         </FormField>
 
         <FormField
@@ -217,7 +206,7 @@ export function IssueForm({
             id="location"
             value={location}
             onChange={(event) => setLocation(event.target.value)}
-            placeholder="Street, landmark or neighbourhood"
+            placeholder="Street, landmark or neighborhood"
             maxLength={200}
           />
         </FormField>
@@ -242,8 +231,8 @@ export function IssueForm({
 
       {mode === "create" ? (
         <div>
-          <p className="mb-1.5 text-[13px] font-semibold text-ink/80">
-            Photo <span className="font-normal text-stone-400">(optional)</span>
+          <p className="mb-1.5 text-[13px] font-semibold text-ink/85">
+            Photo <span className="font-normal">(optional)</span>
           </p>
           <div className="flex items-center gap-4 rounded-2xl border border-dashed border-line bg-surface/60 p-3.5">
             <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand-soft text-brand">
@@ -260,7 +249,7 @@ export function IssueForm({
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[12px] leading-5 text-stone-500">
+              <p className="text-[0.8rem] leading-5">
                 A clear photo helps the field team find the problem. JPEG, PNG,
                 WebP or GIF · max 5 MB.
               </p>
@@ -298,7 +287,7 @@ export function IssueForm({
             </div>
           </div>
           {errors.image ? (
-            <p className="mt-1 text-[12px] font-medium text-rose-600">
+            <p className="mt-1 text-[12px] font-medium text-red-600">
               {errors.image}
             </p>
           ) : null}
@@ -306,18 +295,18 @@ export function IssueForm({
       ) : null}
 
       {formError ? (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-700">
+        <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm text-red-700">
           {formError}
         </div>
       ) : null}
 
-      <div className="flex flex-wrap justify-end gap-2 border-t border-line pt-4">
+      <div className="flex flex-wrap justify-end gap-2 pt-2">
         {onCancel ? (
-          <Button type="button" variant="ghost" onClick={onCancel}>
+          <Button type="button" variant="ghost" onClick={onCancel} className="cursor-pointer">
             Cancel
           </Button>
         ) : null}
-        <Button type="submit" loading={loading}>
+        <Button type="submit" loading={loading} className="cursor-pointer">
           {mode === "create" ? "Submit report" : "Save changes"}
         </Button>
       </div>

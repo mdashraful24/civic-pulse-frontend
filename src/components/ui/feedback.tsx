@@ -15,7 +15,7 @@ export function PageLoader({ label = "Loading" }: { label?: string }) {
   return (
     <div className="flex min-h-[55vh] flex-col items-center justify-center gap-3">
       <Spinner className="h-7 w-7" />
-      <p className="text-sm text-stone-500">{label}</p>
+      {label}
     </div>
   );
 }

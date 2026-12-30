@@ -1,7 +1,13 @@
 "use client";
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { FilterX, Inbox, Search, SlidersHorizontal, Sparkles } from "lucide-react";
+import {
+  FilterX,
+  Inbox,
+  Search,
+  SlidersHorizontal,
+  Sparkles,
+} from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { IssueCard } from "@/components/issues/issue-card";
@@ -192,7 +198,7 @@ export function IssueBrowser() {
                     setPage(1);
                   }}
                   placeholder="Title, description or location…"
-                  className="pl-10 md:text-[1rem] placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 pr-11 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
+                  className="pl-10"
                   maxLength={120}
                 />
               </div>
@@ -247,7 +253,7 @@ export function IssueBrowser() {
 
       <section className="mx-auto w-full max-w-7xl px-4 py-10">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-sm text-stone-500">
+          <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300/90">
             <SlidersHorizontal className="h-4 w-4" />
             <span>
               {query.isLoading

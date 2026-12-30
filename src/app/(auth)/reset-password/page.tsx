@@ -106,7 +106,6 @@ export default function ResetPasswordPage() {
             placeholder="you@example.com"
             maxLength={254}
             disabled={pending}
-            className="placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
           />
         </FormField>
 
@@ -123,7 +122,6 @@ export default function ResetPasswordPage() {
             placeholder="000000"
             maxLength={6}
             disabled={pending}
-            className="placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
           />
         </FormField>
 
@@ -143,7 +141,7 @@ export default function ResetPasswordPage() {
               placeholder="At least 8 characters"
               maxLength={128}
               disabled={pending}
-              className="pr-11 placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
+              className="pr-11"
             />
             <button
               type="button"
@@ -176,7 +174,6 @@ export default function ResetPasswordPage() {
             placeholder="Repeat your new password"
             maxLength={128}
             disabled={pending}
-            className="placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
           />
         </FormField>
 

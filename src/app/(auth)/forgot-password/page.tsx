@@ -100,8 +100,7 @@ export default function ForgotPasswordPage() {
               onChange={(event) => setEmail(event.target.value)}
               placeholder="you@example.com"
               maxLength={254}
-                disabled={pending}
-                className="placeholder:text-[1rem] placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
+              disabled={pending}
             />
           </FormField>
 

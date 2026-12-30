@@ -38,7 +38,7 @@ export function ReportIssuePage() {
 
           <div className="space-y-4 lg:sticky lg:top-24">
             <div className="rounded-2xl border border-brand/15 bg-brand-soft/60 p-5">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">
+              <p className="font-bold uppercase tracking-widest text-brand">
                 Reporting tips
               </p>
               <ul className="mt-4 space-y-3">
@@ -62,25 +62,25 @@ export function ReportIssuePage() {
             </div>
 
             <div className="rounded-2xl border border-line bg-surface p-5">
-              <p className="text-base font-semibold text-ink">
+              <p className="font-semibold text-ink">
                 What happens next?
               </p>
-              <ol className="mt-3 space-y-3 text-sm leading-6 text-stone-700 dark:text-slate-300/90">
+              <ol className="mt-3 space-y-3 text-[0.9rem] dark:text-slate-300/90">
                 <li className="flex gap-2.5">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft font-bold text-brand">
                     1
                   </span>
                   Your report appears as{" "}
                   <strong className="text-ink">Pending</strong>.
                 </li>
                 <li className="flex gap-2.5">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft font-bold text-brand">
                     2
                   </span>
                   An administrator assigns a field team.
                 </li>
                 <li className="flex gap-2.5">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft font-bold text-brand">
                     3
                   </span>
                   The team updates progress and leaves a resolution note.
@@ -96,7 +96,7 @@ export function ReportIssuePage() {
 
 function Tip({ icon: Icon, text }: { icon: typeof MapPin; text: string }) {
   return (
-    <li className="flex items-start gap-2.5 text-sm leading-6 text-stone-700 dark:text-slate-300/90">
+    <li className="flex items-center gap-2.5 text-[0.9rem] dark:text-slate-300/90">
       <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" />
       {text}
     </li>

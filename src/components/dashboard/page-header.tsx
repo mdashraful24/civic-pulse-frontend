@@ -15,7 +15,7 @@ export function PageHeader({
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         {eyebrow ? (
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">
+          <p className="text-[0.8rem] font-bold uppercase tracking-[0.16em] text-brand">
             {eyebrow}
           </p>
         ) : null}
@@ -23,7 +23,7 @@ export function PageHeader({
           {title}
         </h2>
         {description ? (
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-stone-600 dark:text-slate-300/90 sm:text-base sm:leading-7">
+          <p className="mt-2 max-w-2xl text-[1.05rem] leading-6 dark:text-slate-300/90 sm:leading-7">
             {description}
           </p>
         ) : null}

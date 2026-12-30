@@ -3,10 +3,11 @@
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/format";
-import { mergeAriaDescribedBy, useFieldControl } from "./field";
-
-const controlClasses =
-  "w-full rounded-xl border border-line bg-surface text-base text-ink shadow-sm outline-none transition placeholder:text-stone-400 focus:border-brand focus:ring-4 focus:ring-brand/10 disabled:cursor-not-allowed disabled:bg-stone-50 disabled:text-stone-500 sm:text-sm";
+import {
+  fieldControlClasses,
+  mergeAriaDescribedBy,
+  useFieldControl,
+} from "./field";
 
 const optionClasses =
   "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm font-semibold text-stone-600 transition data-[highlighted]:bg-ink/5 data-[highlighted]:text-ink data-[selected]:bg-brand-soft data-[selected]:text-brand";
@@ -54,15 +55,15 @@ export function CustomSelect<T extends string>({
           aria-describedby={mergeAriaDescribedBy(field?.describedBy)}
           aria-invalid={field?.invalid ? true : undefined}
           className={cn(
-            controlClasses,
-            "group flex h-11 items-center justify-between gap-2 px-3.5 pr-9 text-left focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500 data-[popup-open]:border-emerald-500 data-[popup-open]:ring-2 data-[popup-open]:ring-emerald-500",
+            fieldControlClasses,
+            "group flex h-11 items-center justify-between gap-2 px-3.5 pr-9 text-left data-[popup-open]:border-emerald-500 data-[popup-open]:ring-2 data-[popup-open]:ring-emerald-500",
             disabled && "cursor-not-allowed",
           )}
         >
           <span
             className={cn(
-              !current && !placeholder && !value ? "text-stone-400" : "",
-            ) + "text-[1rem]"}
+              !current && !placeholder && !value && "text-stone-400",
+            )}
           >
             {display}
           </span>

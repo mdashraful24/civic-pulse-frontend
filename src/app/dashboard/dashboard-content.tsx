@@ -80,7 +80,7 @@ export function DashboardContent() {
             <p className="text-[0.8rem] font-bold uppercase tracking-[0.16em] text-white/85">
               {copy.eyebrow}
             </p>
-            <h2 className="mt-2 text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-2 text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl">
               {copy.title}
             </h2>
             <p className="mt-3 text-[1.05rem] leading-relaxed text-white/90 sm:text-lg">

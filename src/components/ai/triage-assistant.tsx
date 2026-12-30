@@ -8,8 +8,9 @@ import { AIAttributionLine } from "@/components/ai/ai-attribution";
 import { PriorityBadge, StatusBadge } from "@/components/issues/issue-badges";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { Skeleton } from "@/components/ui/feedback";
-import { FormField, Input, Select, Textarea } from "@/components/ui/field";
+import { FormField, Input, Textarea } from "@/components/ui/field";
 import { api, getApiErrorMessage } from "@/lib/api";
 import { CATEGORY_OPTIONS, categoryLabels } from "@/lib/constants";
 import type { AIPayload, AISuggestedAction } from "@/lib/types";
@@ -104,18 +105,12 @@ export function TriageAssistant() {
             />
           </FormField>
           <FormField label="Known category" htmlFor="ai-triage-category">
-            <Select
-              id="ai-triage-category"
+            <CustomSelect<string>
               value={category}
-              onChange={(event) => setCategory(event.target.value)}
-            >
-              <option value="">Let AI decide</option>
-              {CATEGORY_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </Select>
+              onChange={setCategory}
+              placeholder="Let AI decide"
+              options={CATEGORY_OPTIONS}
+            />
           </FormField>
         </div>
 

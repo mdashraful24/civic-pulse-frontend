@@ -43,17 +43,17 @@ const navItems: Array<{
     roles: ["CITIZEN", "ADMIN", "PERSONNEL"],
   },
   {
-    href: "/dashboard/report",
-    label: "Report an issue",
-    icon: PlusCircle,
-    roles: ["CITIZEN"],
-  },
-  {
     href: "/dashboard/my-issues",
     label: "My issues",
     icon: ClipboardList,
     roles: ["CITIZEN"],
-  },
+    },
+    {
+      href: "/dashboard/report",
+      label: "Report an issue",
+      icon: PlusCircle,
+      roles: ["CITIZEN"],
+    },
   {
     href: "/dashboard/manage",
     label: "Manage issues",
@@ -125,15 +125,13 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   const path = pathname || "";
   const normalized = path.replace(/\/$/, "");
   const items = navItems.filter((item) => item.roles.includes(user.role));
-  const current =
-    items
-      .slice()
-      .sort((a, b) => b.href.length - a.href.length)
-      .find((item) => {
-        const href = item.href.replace(/\/$/, "");
-        if (href === "/dashboard") return normalized === "/dashboard";
-        return normalized.startsWith(href);
-      }) ?? items[0];
+  const current = items
+    .slice()
+    .sort((a, b) => b.href.length - a.href.length)
+    .find((item) => {
+      const href = item.href.replace(/\/$/, "");
+      return normalized === href;
+    });
 
   const handleLogout = async () => {
     setLoggingOut(true);
@@ -173,10 +171,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         </p>
         {items.map((item) => {
           const href = item.href.replace(/\/$/, "");
-          const active =
-            href === "/dashboard"
-              ? normalized === "/dashboard"
-              : normalized.startsWith(href);
+          const active = normalized === href;
           return (
             <Link
               key={item.href}
@@ -262,7 +257,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
                 CivicPulse workspace
               </p>
               <h1 className="text-base font-semibold tracking-tight text-ink">
-                {current?.label}
+                {current?.label ?? "Not found"}
               </h1>
             </div>
           </div>

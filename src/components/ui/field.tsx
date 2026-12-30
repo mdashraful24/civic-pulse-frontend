@@ -1,19 +1,17 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
 import {
   createContext,
   type InputHTMLAttributes,
   type ReactNode,
-  type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
   useContext,
   useId,
 } from "react";
 import { cn } from "@/lib/format";
 
-const controlClasses =
-  "w-full rounded-xl border border-line bg-surface text-base text-ink shadow-sm outline-none transition placeholder:text-stone-400 focus:border-brand focus:ring-4 focus:ring-brand/10 disabled:cursor-not-allowed disabled:bg-stone-50 disabled:text-stone-500 sm:text-sm";
+export const fieldControlClasses =
+  "w-full rounded-xl border border-line bg-surface text-base text-ink shadow-sm outline-none transition placeholder:text-slate-600 dark:placeholder:text-slate-300/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500 disabled:cursor-not-allowed disabled:bg-stone-50 disabled:text-stone-500";
 
 type FieldContextValue = {
   id: string;
@@ -70,7 +68,7 @@ export function FormField({
           <div className="flex items-baseline justify-between gap-3">
             <label
               htmlFor={controlId}
-              className="text-[1rem] font-semibold text-ink/85 pb-1"
+              className="text-[0.9rem] font-semibold text-ink/85"
             >
               {label}
               {required ? (
@@ -78,7 +76,7 @@ export function FormField({
               ) : null}
             </label>
             {hint ? (
-              <span id={hintId} className="text-[13px] text-ink/85">
+              <span id={hintId} className="text-[0.9rem] font-semibold text-ink/85">
                 {hint}
               </span>
             ) : null}
@@ -98,7 +96,6 @@ export function FormField({
     </FieldContext.Provider>
   );
 }
-
 export function Input({
   className,
   id,
@@ -111,7 +108,7 @@ export function Input({
   return (
     <input
       {...props}
-      className={cn(controlClasses, "h-11 px-3.5", className)}
+      className={cn(fieldControlClasses, "h-11 px-3.5", className)}
       id={id ?? field?.id}
       aria-describedby={mergeAriaDescribedBy(
         ariaDescribedBy,
@@ -134,7 +131,11 @@ export function Textarea({
   return (
     <textarea
       {...props}
-      className={cn(controlClasses, "min-h-32 resize-y px-3.5 py-3", className)}
+      className={cn(
+        fieldControlClasses,
+        "min-h-32 resize-y px-3.5 py-3",
+        className,
+      )}
       id={id ?? field?.id}
       aria-describedby={mergeAriaDescribedBy(
         ariaDescribedBy,
@@ -142,38 +143,5 @@ export function Textarea({
       )}
       aria-invalid={ariaInvalid ?? (field?.invalid ? true : undefined)}
     />
-  );
-}
-
-export function Select({
-  className,
-  id,
-  children,
-  "aria-describedby": ariaDescribedBy,
-  "aria-invalid": ariaInvalid,
-  ...props
-}: SelectHTMLAttributes<HTMLSelectElement>) {
-  const field = useFieldControl();
-
-  return (
-    <div className="relative">
-      <select
-        {...props}
-        className={cn(
-          controlClasses,
-          "h-11 appearance-none px-3.5 pr-9",
-          className,
-        )}
-        id={id ?? field?.id}
-        aria-describedby={mergeAriaDescribedBy(
-          ariaDescribedBy,
-          field?.describedBy,
-        )}
-        aria-invalid={ariaInvalid ?? (field?.invalid ? true : undefined)}
-      >
-        {children}
-      </select>
-      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500" />
-    </div>
   );
 }
