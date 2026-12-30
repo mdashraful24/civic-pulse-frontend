@@ -153,7 +153,7 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-5xl">
+    <div className="mx-auto w-full">
       <PageHeader
         eyebrow="Account"
         title="Profile & security."

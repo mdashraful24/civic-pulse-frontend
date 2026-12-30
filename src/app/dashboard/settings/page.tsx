@@ -44,7 +44,7 @@ export default function SettingsPage() {
   const save = (key: string, value: string) => mutation.mutate({ key, value });
 
   return (
-    <div className="mx-auto w-full max-w-6xl">
+    <div className="mx-auto w-full">
       <RoleGate allow={["ADMIN"]}>
         <PageHeader
           eyebrow="Administration"

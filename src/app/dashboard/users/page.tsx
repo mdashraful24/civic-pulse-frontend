@@ -178,7 +178,7 @@ export default function AdminUsersPage() {
 
   return (
     <RoleGate allow={["ADMIN"]}>
-      <div className="mx-auto w-full max-w-6xl">
+      <div className="mx-auto w-full">
         <PageHeader
           eyebrow="People directory"
           title="The people behind the work."

@@ -72,7 +72,7 @@ export function DashboardContent() {
     total > 0 ? Math.round((value / total) * 100) : 0;
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6">
+    <div className="mx-auto w-full space-y-6">
       <section className="overflow-hidden rounded-2xl bg-brand-solid px-4 py-6 text-white shadow-lg shadow-brand/15 sm:rounded-3xl sm:px-8 sm:py-8">
         <div className="flex flex-col gap-5 sm:gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">

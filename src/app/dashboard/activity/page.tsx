@@ -25,7 +25,7 @@ export default function ActivityPage() {
   const result = query.data;
 
   return (
-    <div className="mx-auto w-full max-w-6xl">
+    <div className="mx-auto w-full">
       <RoleGate allow={["ADMIN"]}>
         <PageHeader
           eyebrow="Administration"

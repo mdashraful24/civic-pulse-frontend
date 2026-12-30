@@ -128,7 +128,7 @@ function AssignedIssuesContent() {
 
   return (
     <RoleGate allow={["PERSONNEL"]}>
-      <div className="mx-auto w-full max-w-5xl">
+      <div className="mx-auto w-full">
         <PageHeader
           eyebrow="Field work"
           title="Assigned to you."

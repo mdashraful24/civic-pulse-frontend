@@ -252,7 +252,7 @@ export default function LoginPage() {
               <Button
                 key={item.role}
                 variant="outline"
-                size="md"
+                size="sm"
                 loading={pending === item.role}
                 disabled={pending !== null}
                 onClick={() =>

@@ -15,7 +15,7 @@ export default function ReportIssuePage() {
 
   return (
     <RoleGate allow={["CITIZEN"]}>
-      <div className="mx-auto w-full max-w-5xl">
+      <div className="mx-auto w-full">
         <PageHeader
           eyebrow="New report"
           title="Put it on the map."

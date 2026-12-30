@@ -305,7 +305,7 @@ export default function RegisterPage() {
 
         <Button
           type="submit"
-          size="lg"
+          size="md"
           loading={loading}
           disabled={loading}
           className="mt-3 w-full cursor-pointer"

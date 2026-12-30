@@ -30,7 +30,7 @@ export default function AnalyticsPage() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-6xl">
+    <div className="mx-auto w-full">
       <RoleGate allow={["ADMIN"]}>
         <PageHeader
           eyebrow="Administration"

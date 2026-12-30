@@ -213,7 +213,7 @@ export function ManageIssues() {
 
   return (
     <RoleGate allow={["ADMIN"]}>
-      <div className="mx-auto w-full max-w-6xl">
+      <div className="mx-auto w-full">
         <PageHeader
           eyebrow="Operations"
           title="Manage every issue."
