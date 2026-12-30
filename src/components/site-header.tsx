@@ -1,17 +1,20 @@
 "use client";
 
-import { LayoutDashboard, Menu, X } from "lucide-react";
+import { LayoutDashboard, LogOut, Menu, UserRound, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import { useAuth } from "@/components/auth-provider";
 import { Logo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Avatar } from "@/components/ui/avatar";
 import { Button, buttonStyles } from "@/components/ui/button";
+import { getApiErrorMessage } from "@/lib/api";
 import { roleLabels } from "@/lib/constants";
 import { cn } from "@/lib/format";
 import { PUBLIC_PAGES } from "@/lib/public-pages";
+import type { AuthUser } from "@/lib/types";
 
 const links = [
   ...PUBLIC_PAGES.map((page) => ({ href: page.href, label: page.label })),
@@ -30,11 +33,23 @@ function isLinkActive(href: string, current: string) {
 }
 
 export function SiteHeader() {
-  const { user, loading } = useAuth();
+  const { user, loading, logout } = useAuth();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const current = pathname?.replace(/\/$/, "") || "";
+
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    try {
+      await logout();
+    } catch (error) {
+      toast.error(getApiErrorMessage(error));
+    } finally {
+      setLoggingOut(false);
+    }
+  };
 
   useEffect(() => {
     if (pathname) setOpen(false);
@@ -106,13 +121,11 @@ export function SiteHeader() {
                 <LayoutDashboard className="h-4 w-4" />
                 Dashboard
               </Link>
-              <Link
-                href="/dashboard/profile"
-                className="flex items-center gap-2 rounded-full transition hover:bg-ink/5 shadow"
-                title={`${user.name} · ${roleLabels[user.role]}`}
-              >
-                  <Avatar name={user.name} src={user.imageUrl} size="md" />
-              </Link>
+              <UserAccountMenu
+                user={user}
+                onLogout={() => void handleLogout()}
+                loggingOut={loggingOut}
+              />
             </>
           ) : (
             <>
@@ -186,24 +199,12 @@ export function SiteHeader() {
                 >
                   Open dashboard
                 </Link>
-                <Link
-                  href="/dashboard/profile"
-                  onClick={() => setOpen(false)}
-                  className="flex min-w-0 items-center gap-2 rounded-xl px-1 py-2 transition hover:bg-ink/5"
-                >
-                  <Avatar
-                    name={user.name}
-                    src={user.imageUrl}
-                    size="xs"
-                    className="shrink-0"
-                  />
-                  <span className="min-w-0 flex-1 truncate text-sm font-semibold">
-                    {user.name}
-                  </span>
-                  <span className="shrink-0 text-xs text-stone-500">
-                    {roleLabels[user.role]}
-                  </span>
-                </Link>
+                <UserAccountMenu
+                  user={user}
+                  onLogout={() => void handleLogout()}
+                  loggingOut={loggingOut}
+                  mobile
+                />
               </>
             ) : (
               <>
@@ -227,5 +228,122 @@ export function SiteHeader() {
         </div>
       ) : null}
     </header>
+  );
+}
+
+function UserAccountMenu({
+  user,
+  onLogout,
+  loggingOut,
+  mobile = false,
+}: {
+  user: AuthUser;
+  onLogout: () => void;
+  loggingOut: boolean;
+  mobile?: boolean;
+}) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (pathname) setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handlePointer = (event: MouseEvent | TouchEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+
+    document.addEventListener("mousedown", handlePointer);
+    document.addEventListener("touchstart", handlePointer);
+    document.addEventListener("keydown", handleKey);
+
+    return () => {
+      document.removeEventListener("mousedown", handlePointer);
+      document.removeEventListener("touchstart", handlePointer);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={menuRef} className={cn("relative", mobile && "w-full")}>
+      <button
+        type="button"
+        onClick={() => setOpen((current) => !current)}
+        aria-label={`Account menu for ${user.name}`}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        className={cn(
+          "flex cursor-pointer items-center transition hover:bg-ink/5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/20",
+          mobile
+            ? "w-full gap-2 rounded-xl px-1 py-2 text-left"
+            : "h-10 w-10 justify-center rounded-full",
+        )}
+      >
+        <Avatar
+          name={user.name}
+          src={user.imageUrl}
+          size={mobile ? "xs" : "md"}
+          className="shrink-0"
+        />
+        {mobile ? (
+          <>
+            <span className="min-w-0 flex-1 truncate text-sm font-semibold">
+              {user.name}
+            </span>
+            <span className="shrink-0 text-xs text-stone-500">
+              {roleLabels[user.role]}
+            </span>
+          </>
+        ) : null}
+      </button>
+
+      {open ? (
+        <div
+          role="menu"
+          className={cn(
+            "z-50 mt-2 overflow-hidden rounded-xl border border-line bg-surface p-1 shadow-xl shadow-black/10",
+            mobile ? "relative w-full" : "absolute right-0 w-60",
+          )}
+        >
+          <div className="border-b border-line px-3 py-2.5">
+            <p className="truncate text-[0.9rem] font-semibold text-ink">
+              {user.name}
+            </p>
+            <p className="mt-0.5 text-[0.8rem]">
+              {roleLabels[user.role]}
+            </p>
+          </div>
+          <Link
+            href="/dashboard/profile"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm font-semibold text-stone-600 transition hover:bg-ink/5 hover:text-ink"
+          >
+            <UserRound className="h-4 w-4" />
+            Profile &amp; security
+          </Link>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setOpen(false);
+              onLogout();
+            }}
+            disabled={loggingOut}
+            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm font-semibold text-rose-600 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <LogOut className="h-4 w-4" />
+            {loggingOut ? "Signing out…" : "Log out"}
+          </button>
+        </div>
+      ) : null}
+    </div>
   );
 }
