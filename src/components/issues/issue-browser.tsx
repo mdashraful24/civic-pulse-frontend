@@ -162,7 +162,7 @@ export function IssueBrowser() {
             <Sparkles className="h-3.5 w-3.5" />
             Public issue map
           </div>
-          <h1 className="mt-6 max-w-3xl text-5xl md:text-6xl font-semibold tracking-[-0.03em] text-ink">
+          <h1 className="mt-6 text-5xl md:text-6xl font-semibold tracking-[-0.03em] text-ink">
             What’s happening in your neighborhood?
           </h1>
           <p className="mt-6 max-w-4xl text-lg md:text-xl leading-relaxed dark:text-slate-300/90">
