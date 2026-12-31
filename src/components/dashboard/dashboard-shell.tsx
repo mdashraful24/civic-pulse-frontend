@@ -6,6 +6,7 @@ import {
   ClipboardList,
   ExternalLink,
   Flag,
+  Home,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -108,6 +109,12 @@ const navItems: Array<{
     icon: Settings,
     roles: ["CITIZEN", "ADMIN", "PERSONNEL"],
   },
+    {
+      href: "/",
+      label: "Home",
+      icon: Home,
+      roles: ["CITIZEN", "ADMIN", "PERSONNEL"],
+    },
 ];
 
 export function DashboardShell({ children }: { children: ReactNode }) {
@@ -155,7 +162,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
 
       <div className="px-4 py-5">
         <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 shadow-sm">
-          <Avatar name={user.name} src={user.imageUrl} size="md" />
+          <Avatar name={user.name} src={user.imageUrl} size="md" className="shadow-md"/>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold text-ink">{user.name}</p>
             <div className="mt-1">
@@ -165,7 +172,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         </div>
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto scrollbar-none px-3 pb-4">
+      <nav className="flex-1 space-y-0.5 overflow-y-auto scrollbar-none px-3 pb-4">
         <p className="px-3 pb-2 pt-1 text-[0.8rem] font-bold uppercase tracking-widest text-brand">
           Workspace
         </p>
@@ -177,7 +184,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               key={item.href}
               href={item.href}
               className={cn(
-                "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[1rem] transition",
+                "group flex items-center gap-3 rounded-xl px-3 py-2 text-[0.9rem] font-medium transition",
                 active
                   ? "bg-brand-soft text-brand border-l-2 border-brand"
                   : "dark:text-slate-300/80 hover:bg-ink/5 hover:text-ink",
@@ -195,27 +202,20 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             </Link>
           );
         })}
-
-        {/* <div className="my-3 h-px bg-line" />
-        <Link
-          href="/issues"
-          className="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-stone-600 transition hover:bg-ink/5 hover:text-ink"
-        >
-          <ExternalLink className="h-4 w-4 text-stone-400 group-hover:text-brand" />
-          Public issue map
-        </Link> */}
       </nav>
 
-      <div className="border-t border-line p-3">
-        <button
-          type="button"
-          onClick={() => void handleLogout()}
-          disabled={loggingOut}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-red-50 hover:text-red-700 disabled:opacity-50 cursor-pointer"
-        >
-          <LogOut className="h-4 w-4" />
-          {loggingOut ? "Signing out…" : "Sign out"}
-        </button>
+      <div className="pt-4">
+        <div className="border-t border-line p-3">
+          <button
+            type="button"
+            onClick={() => void handleLogout()}
+            disabled={loggingOut}
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-red-50 hover:text-red-700 disabled:opacity-50 cursor-pointer"
+          >
+            <LogOut className="h-4 w-4" />
+            {loggingOut ? "Signing out…" : "Sign out"}
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -265,7 +265,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-3">
             <Link
               href="/issues"
-              className="hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-[0.9rem] font-semibold transition hover:bg-ink/5 hover:text-ink sm:flex"
+              className="hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-[0.9rem] font-medium transition hover:bg-brand/10 hover:text-brand sm:flex"
             >
               <ExternalLink className="h-4 w-4" />
               Public map
