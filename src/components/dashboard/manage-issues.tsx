@@ -306,13 +306,13 @@ export function ManageIssues() {
         </div>
 
         {issuesQuery.isError ? (
-          <div className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-700">
-            <p className="font-semibold">Issues could not load.</p>
-            <p className="mt-1">{getApiErrorMessage(issuesQuery.error)}</p>
+          <div className="flex flex-col items-center gap-1 rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm">
+            <p className="text-lg font-semibold">Issues could not load.</p>
+            <p className="text-[1rem]">{getApiErrorMessage(issuesQuery.error)}</p>
             <Button
               variant="outline"
               size="sm"
-              className="mt-3 bg-surface"
+              className="mt-2 bg-surface"
               onClick={() => issuesQuery.refetch()}
             >
               Try again
