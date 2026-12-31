@@ -144,7 +144,7 @@ export default function RegisterPage() {
         </p>
       }
     >
-      <form className="grid gap-4" onSubmit={submit}>
+      <form className="grid gap-5" onSubmit={submit}>
         <div className="flex items-center gap-4 rounded-2xl border border-dashed border-line bg-surface/70 p-3.5">
           <div className="relative flex h-22 w-22 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand-soft text-brand shadow">
             {preview ? (
@@ -264,7 +264,7 @@ export default function RegisterPage() {
             <button
               type="button"
               onClick={() => setShowPassword((current) => !current)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-stone-500 transition hover:bg-stone-100 hover:text-ink disabled:opacity-50"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 hover:text-ink disabled:opacity-50"
               aria-label={showPassword ? "Hide password" : "Show password"}
               disabled={loading}
             >

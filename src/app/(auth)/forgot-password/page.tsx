@@ -115,7 +115,7 @@ export default function ForgotPasswordPage() {
             size="lg"
             loading={pending}
             disabled={pending}
-            className="mt-1 w-full"
+            className="mt-3 w-full"
           >
             {pending ? "Sending code…" : "Send reset code"}
             {pending ? null : <ArrowRight className="h-4 w-4" />}

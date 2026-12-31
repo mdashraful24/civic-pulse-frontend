@@ -23,11 +23,11 @@ export function AuthShell({
 }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden overflow-hidden bg-brand-solid p-10 text-white lg:flex lg:flex-col lg:justify-evenly xl:p-14">
+      <aside className="relative hidden overflow-hidden bg-brand-solid p-10 text-white lg:flex lg:flex-col lg:justify-around xl:p-14">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(255,255,255,0.16),transparent_35%),radial-gradient(circle_at_85%_80%,rgba(240,178,74,0.24),transparent_40%)]" />
         <div className="relative">
           <Logo className="text-white [&_span:last-child]:text-white" />
-          <div className="mt-10 max-w-md">
+          <div className="mt-10">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-white/80 dark:text-white/90">
               <ShieldCheck className="h-3.5 w-3.5" />
               One shared civic record
@@ -86,15 +86,15 @@ export function AuthShell({
         </div>
         <div className="flex flex-1 items-center justify-center px-4 pb-12">
           <div className="w-full max-w-105">
-            <h1 className="text-3xl font-semibold tracking-[-0.04em] text-ink">
+            <h1 className="text-2xl font-semibold tracking-[-0.04em] text-ink">
               {title}
             </h1>
-            <p className="mt-3 text-[1.05rem] dark:text-white/80">
+            <p className="mt-2 text-[1rem] dark:text-white/80">
               {description}
             </p>
-            <div className="mt-7">{children}</div>
+            <div className="mt-5">{children}</div>
             {footer ? (
-              <div className="mt-5">{footer}</div>
+              <div className="mt-6">{footer}</div>
             ) : null}
           </div>
         </div>
