@@ -76,7 +76,7 @@ export function FormField({
               ) : null}
             </label>
             {hint ? (
-              <span id={hintId} className="text-[0.75rem] font-semibold text-ink/85">
+              <span id={hintId} className="text-[0.8rem] font-semibold text-ink/85">
                 {hint}
               </span>
             ) : null}

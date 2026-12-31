@@ -20,6 +20,17 @@ function Harness() {
 }
 
 describe("Modal", () => {
+  it("stays open when the backdrop is clicked", () => {
+    const { container } = render(<Harness />);
+    fireEvent.click(screen.getByRole("button", { name: "Open dialog" }));
+
+    const backdrop = container.querySelector('[aria-hidden="true"]');
+    expect(backdrop).not.toBeNull();
+    if (backdrop) fireEvent.click(backdrop);
+
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
   it("traps focus and restores it to the opener on close", async () => {
     render(<Harness />);
 

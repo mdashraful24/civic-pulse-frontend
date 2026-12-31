@@ -47,6 +47,7 @@ export function SemanticSearch() {
           <Input
             id="ai-search"
             value={query}
+            autoComplete="off"
             onChange={(event) => setQuery(event.target.value)}
             placeholder="e.g. broken lamp on the street at night"
             minLength={2}

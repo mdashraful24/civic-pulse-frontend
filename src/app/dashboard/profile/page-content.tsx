@@ -2,6 +2,7 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import {
+  BadgeCheck,
   Camera,
   CheckCircle2,
   Eye,
@@ -186,7 +187,7 @@ export function ProfilePage() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                      className="text-red-600 hover:bg-red-100 hover:text-red-700 dark:hover:bg-red-950/40 dark:hover:text-red-400"
                       onClick={() => setRemovePhotoOpen(true)}
                       disabled={
                         uploading || removingPhoto || Boolean(pendingPhoto)
@@ -212,7 +213,7 @@ export function ProfilePage() {
                 <h2 className="text-2xl font-semibold tracking-[-0.035em] text-ink">
                   {user.name}
                 </h2>
-                <p className="mt-1 flex items-center gap-1.5 text-base text-slate-700 dark:text-slate-300/90">
+                <p className="mt-1 flex items-center gap-1.5 text-base dark:text-slate-300">
                   <Mail className="h-3.5 w-3.5" />
                   {user.email}
                 </p>
@@ -220,13 +221,13 @@ export function ProfilePage() {
                   <RoleBadge role={user.role} />
                   <UserStatusBadge status={user.status} />
                   {user.emailVerified ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand ring-1 ring-inset ring-brand/15">
-                      <CheckCircle2 className="h-3 w-3" />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand ring-1 ring-inset ring-brand/15">
+                      <BadgeCheck className="h-3 w-3" />
                       Verified
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-3 text-[0.95rem] leading-6 dark:text-slate-300/90">
+                <p className="mt-3 text-[0.9rem] leading-6 dark:text-slate-300">
                   Your photo and name appear on issues you report or work on.
                   Your email is never shown publicly.
                 </p>
@@ -269,12 +270,12 @@ export function ProfilePage() {
                 Change password
               </h2>
             </div>
-            <p className="mt-2 text-[1rem] leading-6 dark:text-slate-300/90">
+            <p className="mt-2 text-[0.95rem] leading-6 dark:text-slate-300">
               Use at least 8 characters with one letter and one number. Changing
               your password signs you out of all devices.
             </p>
 
-            <form className="mt-5 grid gap-4" onSubmit={submitPassword}>
+            <form className="mt-5 grid gap-5" onSubmit={submitPassword}>
               <FormField
                 label="New password"
                 htmlFor="newPassword"
@@ -328,7 +329,7 @@ export function ProfilePage() {
               </FormField>
 
               {formError ? (
-                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-700">
+                <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm text-red-700">
                   {formError}
                 </div>
               ) : null}
@@ -381,9 +382,10 @@ export function ProfilePage() {
         }}
         title="Remove profile photo?"
         description="Your initials will be shown instead. You can upload a new photo at any time."
-        size="sm"
+        size="md"
         footer={
           <Button
+            size="sm"
             variant="danger"
             loading={removingPhoto}
             onClick={() => void removePhoto()}
@@ -392,7 +394,7 @@ export function ProfilePage() {
           </Button>
         }
       >
-        <p className="text-base leading-7 text-slate-700 dark:text-slate-300/90">
+        <p className="text-base leading-7 dark:text-slate-300">
           This removes the photo from your profile and deletes the uploaded
           image.
         </p>

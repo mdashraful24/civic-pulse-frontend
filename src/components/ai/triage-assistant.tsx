@@ -74,6 +74,7 @@ export function TriageAssistant() {
           <Input
             id="ai-triage-title"
             value={title}
+            autoComplete="off"
             onChange={(event) => setTitle(event.target.value)}
             placeholder="e.g. Broken streetlight near the park"
             maxLength={150}
@@ -88,6 +89,7 @@ export function TriageAssistant() {
           <Textarea
             id="ai-triage-description"
             value={description}
+            autoComplete="off"
             onChange={(event) => setDescription(event.target.value)}
             placeholder="Describe the issue, its impact and how long it has been happening…"
             maxLength={5000}
@@ -99,6 +101,7 @@ export function TriageAssistant() {
             <Input
               id="ai-triage-location"
               value={location}
+              autoComplete="off"
               onChange={(event) => setLocation(event.target.value)}
               placeholder="Optional street or landmark"
               maxLength={200}
