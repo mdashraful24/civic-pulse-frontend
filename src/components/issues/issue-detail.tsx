@@ -45,6 +45,10 @@ const issueBackLinks = {
     href: "/dashboard/manage",
     label: "Back to managed issues",
   },
+  assigned: {
+    href: "/dashboard/assigned",
+    label: "Back to assigned issues",
+  },
   default: {
     href: "/issues",
     label: "Back to issues",
@@ -60,7 +64,9 @@ export function IssueDetail({ issueId }: { issueId: string }) {
       ? issueBackLinks["my-issues"]
       : from === "manage"
         ? issueBackLinks.manage
-        : issueBackLinks.default;
+        : from === "assigned"
+          ? issueBackLinks.assigned
+          : issueBackLinks.default;
   const issueQuery = useQuery({
     queryKey: ["issue", issueId],
     queryFn: () => api.issues.get(issueId),
@@ -168,7 +174,7 @@ export function IssueDetail({ issueId }: { issueId: string }) {
               />
               {categoryLabels[issue.category]}
             </Badge>
-            <span className="text-[0.8rem] text-slate-600 dark:text-slate-300">
+            <span className="text-[0.9rem] dark:text-slate-300">
               Reported {timeAgo(issue.createdAt)}
             </span>
           </div>

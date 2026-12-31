@@ -19,7 +19,7 @@ export function PageHeader({
             {eyebrow}
           </p>
         ) : null}
-        <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-[-0.035em] text-ink">
+        <h2 className="mt-2 max-w-3xl text-3xl font-semibold tracking-[-0.035em] text-ink">
           {title}
         </h2>
         {description ? (
