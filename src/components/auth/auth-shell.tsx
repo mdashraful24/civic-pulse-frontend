@@ -35,7 +35,7 @@ export function AuthShell({
             <h2 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.04em]">
               A clearer way to fix what matters.
             </h2>
-            <p className="mt-4 text-[1.1rem] leading-6 text-white/90">
+            <p className="mt-4 text-[1.05rem] leading-6 text-white/90">
               CivicPulse connects the people who notice a problem with the
               people who can solve it.
             </p>
@@ -61,7 +61,7 @@ export function AuthShell({
               <p className="text-[1.05rem] font-semibold">
                 “The streetlight was fixed in four days.”
               </p>
-              <p className="text-[0.9rem] leading-5 text-white/80">
+              <p className="text-[0.9rem] leading-5 text-white">
                 Every report has a public timeline, an owner and a timestamp. No
                 black holes.
               </p>
@@ -94,7 +94,7 @@ export function AuthShell({
             </p>
             <div className="mt-7">{children}</div>
             {footer ? (
-              <div className="mt-5 border-t border-line pt-5">{footer}</div>
+              <div className="mt-5">{footer}</div>
             ) : null}
           </div>
         </div>

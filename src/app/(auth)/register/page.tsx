@@ -133,7 +133,7 @@ export default function RegisterPage() {
       title="Create your account."
       description="A verified CivicPulse account lets you report issues and follow their progress."
       footer={
-        <p className="text-center text-sm text-slate-700 dark:text-slate-300">
+        <p className="text-center text-sm">
           Already have an account?{" "}
           <Link
             href="/login"
@@ -146,7 +146,7 @@ export default function RegisterPage() {
     >
       <form className="grid gap-4" onSubmit={submit}>
         <div className="flex items-center gap-4 rounded-2xl border border-dashed border-line bg-surface/70 p-3.5">
-          <div className="relative flex h-22 w-22 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand-soft text-brand">
+          <div className="relative flex h-22 w-22 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand-soft text-brand shadow">
             {preview ? (
               <Image
                 src={preview}
@@ -189,9 +189,10 @@ export default function RegisterPage() {
               {image ? (
                 <Button
                   type="button"
-                  variant="danger"
+                  variant="ghost"
                   size="sm"
                   onClick={() => handleFile(null)}
+                  className="text-red-600 hover:bg-red-100 dark:hover:bg-red-950/60"
                 >
                   <X className="h-4 w-4" />
                   Remove
@@ -312,13 +313,13 @@ export default function RegisterPage() {
         </Button>
       </form>
 
-      <div className="mt-5 flex items-start gap-2 rounded-xl bg-brand-soft/60 px-3.5 py-2">
+      {/* <div className="mt-5 flex items-start gap-2 rounded-xl bg-brand-soft/60 px-3.5 py-2">
         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
         <p className="text-[14px] leading-5 text-ink/85">
           Registration is completed with a 6-digit code sent to your email. No
           account is created until that code is verified.
         </p>
-      </div>
+      </div> */}
     </AuthShell>
   );
 }
