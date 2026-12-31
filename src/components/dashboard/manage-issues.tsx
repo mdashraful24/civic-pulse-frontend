@@ -56,7 +56,7 @@ import {
   validateImageFile,
 } from "@/lib/validation";
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 10;
 
 export function ManageIssues() {
   const queryClient = useQueryClient();
@@ -221,7 +221,7 @@ export function ManageIssues() {
           actions={
             <Link
               href="/dashboard/users"
-              className={buttonStyles({ variant: "outline", size: "sm" })}
+              className={buttonStyles({ variant: "primary", size: "sm" })}
             >
               People directory
             </Link>
@@ -235,7 +235,7 @@ export function ManageIssues() {
               className="sm:col-span-2 lg:col-span-1"
             >
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <Input
                   value={search}
                   onChange={(event) => {
@@ -329,7 +329,7 @@ export function ManageIssues() {
             <div className="hidden overflow-hidden rounded-2xl border border-line bg-surface shadow-sm md:block">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-line bg-stone-50/80 text-xs font-bold uppercase tracking-[0.14em] text-brand">
+                  <thead className="border-b border-line bg-slate-50/80 dark:bg-surface text-xs font-bold uppercase tracking-[0.14em] text-brand">
                     <tr>
                       <th className="px-5 py-3">Issue</th>
                       <th className="px-4 py-3">Status</th>
@@ -341,21 +341,21 @@ export function ManageIssues() {
                   </thead>
                   <tbody className="divide-y divide-line/70">
                     {issues.map((issue) => (
-                      <tr key={issue.id} className="hover:bg-stone-50/50">
+                      <tr key={issue.id} className="hover:bg-slate-50/50 dark:hover:bg-black/10">
                         <td className="max-w-75 px-5 py-3">
                           <div className="flex items-center gap-3">
                             <CategoryTile
                               category={issue.category}
-                              className="h-9 w-9"
+                              className="h-10 w-10"
                             />
                             <div className="min-w-0">
                               <Link
                                 href={`/issues/${issue.id}?from=manage`}
-                                className="block truncate font-semibold text-ink hover:text-brand"
+                                className="block truncate text-[1rem] font-semibold text-ink hover:text-brand"
                               >
                                 {issue.title}
                               </Link>
-                              <p className="truncate text-xs text-stone-600 dark:text-slate-300/90">
+                              <p className="mt-0.5 truncate text-[0.9rem] dark:text-slate-300/90">
                                 {issue.location}
                               </p>
                             </div>
@@ -369,7 +369,7 @@ export function ManageIssues() {
                         </td>
                         <td className="px-4 py-3">
                           {issue.assignee ? (
-                            <span className="flex items-center gap-2 text-sm font-medium text-stone-700 dark:text-slate-300/90">
+                            <span className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300/90">
                               <Avatar
                                 name={issue.assignee.name}
                                 src={issue.assignee.imageUrl}
@@ -380,18 +380,18 @@ export function ManageIssues() {
                               </span>
                             </span>
                           ) : (
-                            <span className="text-sm text-stone-500">
+                            <span className="text-[0.9rem] font-semibold dark:text-slate-300/90">
                               Unassigned
                             </span>
                           )}
                         </td>
-                        <td className="px-4 py-3 text-sm text-stone-600 dark:text-slate-300/90">
+                        <td className="px-4 py-3 text-[0.9rem] dark:text-slate-300/90">
                           {timeAgo(issue.createdAt)}
                         </td>
                         <td className="px-5 py-3 text-right">
                           <Button
                             size="sm"
-                            variant="outline"
+                            variant="soft"
                             onClick={() => setSelected(issue)}
                           >
                             <Settings2 className="h-3.5 w-3.5" />
@@ -409,13 +409,13 @@ export function ManageIssues() {
               {issues.map((issue) => (
                 <div
                   key={issue.id}
-                  className="rounded-2xl border border-line bg-surface p-4 shadow-sm"
+                  className="flex flex-col items-center gap-5 rounded-2xl border border-line bg-surface p-4 shadow-sm"
                 >
                   <div className="flex items-start gap-3">
                     <CategoryTile category={issue.category} />
                     <div className="min-w-0 flex-1">
-                      <p className="font-semibold text-ink">{issue.title}</p>
-                      <p className="mt-1 text-sm text-stone-600 dark:text-slate-300/90">
+                      <p className="text-[1rem] font-semibold text-ink">{issue.title}</p>
+                      <p className="mt-1 text-[0.9rem] dark:text-slate-300/90">
                         {issue.location} · {timeAgo(issue.createdAt)}
                       </p>
                       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -424,10 +424,13 @@ export function ManageIssues() {
                       </div>
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-line pt-3">
+                  <div className="w-full flex items-center justify-end gap-3">
                     <Link
                       href={`/issues/${issue.id}?from=manage`}
-                      className="text-sm font-semibold text-brand"
+                      className={buttonStyles({
+                        variant: "outline",
+                        size: "sm",
+                      })}
                     >
                       View report
                     </Link>
@@ -441,13 +444,13 @@ export function ManageIssues() {
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm text-stone-500">
+              {/* <p className="text-sm text-slate-500">
                 {formatNumber(meta?.total ?? 0)} issue
                 {meta?.total === 1 ? "" : "s"}
                 {meta && meta.totalPages > 1
                   ? ` · page ${meta.page} of ${meta.totalPages}`
                   : ""}
-              </p>
+              </p> */}
               {meta && meta.totalPages > 1 ? (
                 <div className="flex gap-2">
                   <Button
@@ -493,6 +496,7 @@ export function ManageIssues() {
           size="md"
           footer={
             <Button
+              size="sm"
               loading={saving}
               onClick={() => {
                 setSaving(true);
@@ -500,6 +504,7 @@ export function ManageIssues() {
                   onSettled: () => setSaving(false),
                 });
               }}
+              className="cursor-pointer"
             >
               <ShieldCheck className="h-4 w-4" />
               Save changes
@@ -508,7 +513,7 @@ export function ManageIssues() {
         >
           {selected ? (
             <div className="space-y-5">
-              <div className="flex items-start gap-3 rounded-xl bg-stone-50 p-4">
+              <div className="flex items-start gap-3 rounded-xl bg-slate-50 dark:bg-black/20 p-4">
                 <CategoryTile category={selected.category} />
                 <div className="min-w-0 flex-1">
                   <Link
@@ -517,13 +522,13 @@ export function ManageIssues() {
                   >
                     {selected.title}
                   </Link>
-                  <p className="mt-1 text-sm text-stone-600 dark:text-slate-300/90">
+                  <p className="mt-1 text-[0.9rem] dark:text-slate-300/90">
                     {selected.location} · reported by {selected.reporter.name}
                   </p>
                 </div>
                 <Link
                   href={`/issues/${selected.id}?from=manage`}
-                  className="rounded-lg p-1.5 text-stone-400 hover:bg-surface hover:text-brand"
+                  className="rounded-lg p-1.5 hover:bg-surface hover:text-brand"
                   aria-label="Open public issue page"
                 >
                   <ExternalLink className="h-4 w-4" />
@@ -584,7 +589,7 @@ export function ManageIssues() {
                     />
                     <Button
                       variant="outline"
-                      size="md"
+                      size="sm"
                       onClick={() => fileInputRef.current?.click()}
                     >
                       <Camera className="h-3.5 w-3.5" />
@@ -593,7 +598,7 @@ export function ManageIssues() {
                         : "Add photo"}
                     </Button>
                     {photo ? (
-                      <span className="truncate text-xs text-stone-600 dark:text-slate-300/90">
+                      <span className="truncate text-xs dark:text-slate-300/90">
                         {photo.name}
                       </span>
                     ) : null}
@@ -622,16 +627,15 @@ export function ManageIssues() {
                 </FormField>
               ) : null}
 
-              {photoPreview ? (
+              {/* {photoPreview ? (
                 <div className="overflow-hidden rounded-xl border border-line">
-                  {/* biome-ignore lint/performance/noImgElement: local object URL preview */}
                   <img
                     src={photoPreview}
                     alt="Selected issue"
                     className="h-36 w-full object-cover"
                   />
                 </div>
-              ) : null}
+              ) : null} */}
             </div>
           ) : null}
         </Modal>
