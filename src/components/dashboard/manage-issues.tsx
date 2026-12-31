@@ -55,6 +55,7 @@ import {
   updateIssueStatusSchema,
   validateImageFile,
 } from "@/lib/validation";
+import { Pagination } from "../ui/pagination";
 
 const PAGE_SIZE = 10;
 
@@ -443,35 +444,16 @@ export function ManageIssues() {
               ))}
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              {/* <p className="text-sm text-slate-500">
-                {formatNumber(meta?.total ?? 0)} issue
-                {meta?.total === 1 ? "" : "s"}
-                {meta && meta.totalPages > 1
-                  ? ` · page ${meta.page} of ${meta.totalPages}`
-                  : ""}
-              </p> */}
-              {meta && meta.totalPages > 1 ? (
-                <div className="flex gap-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    disabled={page <= 1}
-                    onClick={() => setPage((current) => current - 1)}
-                  >
-                    Previous
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    disabled={page >= meta.totalPages}
-                    onClick={() => setPage((current) => current + 1)}
-                  >
-                    Next
-                  </Button>
-                </div>
-              ) : null}
-            </div>
+            {meta ? (
+              <Pagination
+                page={meta.page}
+                totalPages={meta.totalPages}
+                total={meta.total}
+                summaryLabel="user"
+                onPageChange={setPage}
+                className="mt-5"
+              />
+            ) : null}
           </>
         ) : (
           <EmptyState

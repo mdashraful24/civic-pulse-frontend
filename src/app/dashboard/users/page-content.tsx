@@ -276,8 +276,8 @@ export function AdminUsersPage() {
                       <th className="px-4 py-3">Status</th>
                       <th className="px-4 py-3">Activity</th>
                       <th className="px-4 py-3">Joined</th>
-                      <th className="px-4 py-3 text-right">Controls</th>
-                      <th className="px-5 py-3 text-right">Photo</th>
+                      <th className="px-4 py-3 text-center">Controls</th>
+                      <th className="px-5 py-3 text-center">Photo</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-line/70">
@@ -291,7 +291,7 @@ export function AdminUsersPage() {
                               size="sm"
                             />
                             <div className="min-w-0">
-                              <p className="flex items-center gap-1.5 truncate font-semibold text-ink">
+                              <p className="flex items-center gap-1.5 truncate text-[0.9rem] font-semibold text-ink">
                                 {user.name}
                                 {user.emailVerified ? (
                                   <CheckCircle2
@@ -300,7 +300,7 @@ export function AdminUsersPage() {
                                   />
                                 ) : null}
                               </p>
-                              <p className="truncate text-xs text-stone-600 dark:text-slate-300/90">
+                              <p className="mt-0.5 truncate text-sm dark:text-slate-300">
                                 {user.email}
                               </p>
                             </div>
@@ -312,42 +312,42 @@ export function AdminUsersPage() {
                         <td className="px-4 py-3">
                           <UserStatusBadge status={user.status} />
                         </td>
-                        <td className="px-4 py-3">
-                          <p className="text-sm font-medium text-stone-700 dark:text-slate-300/90">
+                        <td className="px-4 py-3 text-sm font-medium dark:text-slate-300">
+                          <p>
                             {formatNumber(user._count.reportedIssues)} reported
                           </p>
-                          <p className="text-xs text-stone-500">
+                          <p>
                             {formatNumber(user._count.assignedIssues)} assigned
                           </p>
                         </td>
-                        <td className="px-4 py-3">
-                          <p className="text-sm text-stone-700 dark:text-slate-300/90">
+                        <td className="px-4 py-3 text-sm dark:text-slate-300">
+                          <p className="font-medium">
                             {formatDate(user.createdAt)}
                           </p>
-                          <p className="text-xs text-stone-500">
+                          <p>
                             {user.lastLoginAt
                               ? `Last seen ${timeAgo(user.lastLoginAt)}`
                               : "Never signed in"}
                           </p>
                         </td>
-                        <td className="px-4 py-3 text-right">
-                          <div className="flex items-center justify-end gap-2">
+                        <td className="px-4 py-3 text-center">
+                          <div className="flex items-center justify-center gap-3">
                             <Button
-                              variant="ghost"
+                              variant="outline"
                               size="sm"
                               onClick={() => openEditForm(user)}
                               aria-label={`Edit ${user.name}`}
                             >
-                              <Pencil className="h-3.5 w-3.5" />
+                              <Pencil className="h-3 w-3" />
                               Edit
                             </Button>
                             <AdminUserControls user={user} />
                           </div>
                         </td>
                         <td className="px-5 py-3">
-                          <div className="flex items-center justify-end gap-1">
+                          <div className="flex items-center justify-end gap-2">
                             <Button
-                              variant="ghost"
+                              variant="outline"
                               size="sm"
                               loading={
                                 imageMutation.isPending &&
@@ -362,7 +362,7 @@ export function AdminUsersPage() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                                className="text-red-600 hover:bg-red-50 hover:text-red-700"
                                 onClick={() => setRemoving(user)}
                                 aria-label={`Remove ${user.name}'s photo`}
                               >
@@ -390,7 +390,7 @@ export function AdminUsersPage() {
                       <p className="truncate font-semibold text-ink">
                         {user.name}
                       </p>
-                      <p className="truncate text-sm text-stone-600 dark:text-slate-300/90">
+                      <p className="truncate text-sm text-stone-600 dark:text-slate-300">
                         {user.email}
                       </p>
                       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -399,7 +399,7 @@ export function AdminUsersPage() {
                       </div>
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-line pt-3 text-xs text-stone-600 dark:text-slate-300/90">
+                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-line pt-3 text-xs text-stone-600 dark:text-slate-300">
                     <span>
                       {formatNumber(user._count.reportedIssues)} reported ·{" "}
                       {formatNumber(user._count.assignedIssues)} assigned
@@ -452,7 +452,6 @@ export function AdminUsersPage() {
                 page={meta.page}
                 totalPages={meta.totalPages}
                 total={meta.total}
-                variant="compact"
                 summaryLabel="user"
                 onPageChange={setPage}
                 className="mt-5"
@@ -500,6 +499,7 @@ export function AdminUsersPage() {
           footer={
             <Button
               variant="danger"
+              size="sm"
               loading={removeMutation.isPending}
               onClick={() => {
                 if (removing) removeMutation.mutate(removing);
@@ -516,16 +516,16 @@ export function AdminUsersPage() {
                 <p className="truncate text-base font-semibold text-ink">
                   {removing.name}
                 </p>
-                <p className="truncate text-sm text-stone-600 dark:text-slate-300/90">
+                <p className="mt-0.5 truncate text-[0.9rem] dark:text-slate-300">
                   {removing.email}
                 </p>
               </div>
             </div>
           ) : null}
         </Modal>
-
-        <div className="mt-6 flex items-start gap-2 rounded-xl border border-line bg-surface/60 px-4 py-3 text-sm leading-6 text-stone-700 dark:text-slate-300/90">
-          <UserRound className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" />
+        
+        <div className="mt-5 flex items-center gap-2 rounded-xl border border-line bg-surface/60 px-4 py-3 text-[0.9rem] leading-6 dark:text-slate-300">
+          <UserRound className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
           <p>
             Profile photos are public on issues a person reports or works on.
             Only an administrator can replace or remove them from this

@@ -85,10 +85,19 @@ describe("AdminUserControls", () => {
   });
 
   it("blocks another account", async () => {
-    render(<AdminUserControls user={user} />, { wrapper });
+    const { container } = render(
+      <div className="overflow-hidden">
+        <AdminUserControls user={user} />
+      </div>,
+      { wrapper },
+    );
 
     fireEvent.click(screen.getByLabelText("Account controls for Maya Patel"));
-    fireEvent.click(screen.getByRole("button", { name: "Block account" }));
+    const blockButton = screen.getByRole("button", { name: "Block account" });
+    expect(
+      container.querySelector(".overflow-hidden")?.contains(blockButton),
+    ).toBe(false);
+    fireEvent.click(blockButton);
 
     await waitFor(() => {
       expect(mocks.changeUserStatus).toHaveBeenCalledWith("user-1", "BLOCKED");

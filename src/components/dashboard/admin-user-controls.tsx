@@ -1,5 +1,6 @@
 "use client";
 
+import { Popover } from "@base-ui/react/popover";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { MoreHorizontal } from "lucide-react";
 import { useState } from "react";
@@ -83,7 +84,7 @@ export function AdminUserControls({ user }: { user: AdminUser }) {
   });
 
   if (currentUser?.id === user.id) {
-    return <span className="text-xs font-medium text-stone-500">You</span>;
+    return <span className="p-2 border border-emerald-500 rounded-lg text-[0.8rem] font-semibold bg-emerald-100 text-emerald-950 dark:bg-emerald-900">You</span>;
   }
 
   const busy =
@@ -95,77 +96,89 @@ export function AdminUserControls({ user }: { user: AdminUser }) {
 
   return (
     <>
-      <details className="relative">
-        <summary
-          className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-lg text-stone-500 transition hover:bg-stone-100 hover:text-ink [&::-webkit-details-marker]:hidden"
+      <Popover.Root>
+        <Popover.Trigger
+          type="button"
           aria-label={`Account controls for ${user.name}`}
+          className="flex h-9 w-10 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent p-0 transition hover:bg-stone-100 hover:text-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/20"
         >
-          <MoreHorizontal className="h-4 w-4" />
-        </summary>
-        <div className="absolute right-0 z-20 mt-2 w-60 space-y-3 rounded-xl border border-line bg-surface p-3 shadow-xl">
-          <CustomSelect
-            ariaLabel={`Role for ${user.name}`}
-            value={role}
-            onChange={(value) => setRole(value as Role)}
-            options={ROLE_OPTIONS}
-            disabled={busy}
-          />
-          <Button
-            variant="outline"
-            size="sm"
-            className="w-full"
-            loading={roleMutation.isPending}
-            disabled={role === user.role || busy}
-            onClick={() => roleMutation.mutate(role)}
+          <MoreHorizontal className="h-6 w-6" />
+        </Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Positioner
+            align="end"
+            sideOffset={8}
+            collisionPadding={12}
+            className="z-40"
           >
-            Save role
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            className="w-full"
-            loading={statusMutation.isPending}
-            disabled={busy}
-            onClick={() =>
-              statusMutation.mutate(
-                user.status === "BLOCKED" ? "ACTIVE" : "BLOCKED",
-              )
-            }
-          >
-            {user.status === "BLOCKED" ? "Unblock account" : "Block account"}
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="w-full"
-            disabled={busy}
-            onClick={() => {
-              setTemporaryPassword("");
-              setPendingAction("reset");
-            }}
-          >
-            Reset password
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="w-full"
-            disabled={busy}
-            onClick={() => setPendingAction("sessions")}
-          >
-            Terminate sessions
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="w-full text-rose-600 hover:bg-rose-50 hover:text-rose-700"
-            disabled={busy}
-            onClick={() => setPendingAction("delete")}
-          >
-            Delete account
-          </Button>
-        </div>
-      </details>
+            <Popover.Popup className="w-60 space-y-3 rounded-xl border border-line bg-surface p-3 shadow-xl outline-none">
+              <CustomSelect
+                ariaLabel={`Role for ${user.name}`}
+                value={role}
+                onChange={(value) => setRole(value as Role)}
+                options={ROLE_OPTIONS}
+                disabled={busy}
+              />
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full"
+                loading={roleMutation.isPending}
+                disabled={role === user.role || busy}
+                onClick={() => roleMutation.mutate(role)}
+              >
+                Save role
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full"
+                loading={statusMutation.isPending}
+                disabled={busy}
+                onClick={() =>
+                  statusMutation.mutate(
+                    user.status === "BLOCKED" ? "ACTIVE" : "BLOCKED",
+                  )
+                }
+              >
+                {user.status === "BLOCKED"
+                  ? "Unblock account"
+                  : "Block account"}
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="w-full"
+                disabled={busy}
+                onClick={() => {
+                  setTemporaryPassword("");
+                  setPendingAction("reset");
+                }}
+              >
+                Reset password
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="w-full"
+                disabled={busy}
+                onClick={() => setPendingAction("sessions")}
+              >
+                Terminate sessions
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="w-full text-red-600 hover:bg-red-50 hover:text-red-700"
+                disabled={busy}
+                onClick={() => setPendingAction("delete")}
+              >
+                Delete account
+              </Button>
+            </Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
+      </Popover.Root>
 
       <Modal
         open={pendingAction !== null}
@@ -186,6 +199,7 @@ export function AdminUserControls({ user }: { user: AdminUser }) {
             <>
               <Button
                 variant="ghost"
+                size="sm"
                 onClick={() => setPendingAction(null)}
                 disabled={busy}
               >
@@ -193,6 +207,7 @@ export function AdminUserControls({ user }: { user: AdminUser }) {
               </Button>
               <Button
                 variant={pendingAction === "delete" ? "danger" : "primary"}
+                size="sm"
                 loading={
                   pendingAction === "delete"
                     ? deleteMutation.isPending
@@ -213,13 +228,13 @@ export function AdminUserControls({ user }: { user: AdminUser }) {
         }
       >
         {pendingAction === "delete" ? (
-          <p className="text-base leading-7 text-stone-700 dark:text-slate-300/90">
+          <p className="text-base leading-7 dark:text-slate-300">
             The account will be marked deleted and all active sessions revoked.
             This cannot be undone from this screen.
           </p>
         ) : null}
         {pendingAction === "sessions" ? (
-          <p className="text-sm leading-6 text-stone-600">
+          <p className="text-sm leading-6 dark:text-slate-300">
             The user will be signed out on every device and asked to sign in
             again.
           </p>
@@ -227,7 +242,7 @@ export function AdminUserControls({ user }: { user: AdminUser }) {
         {pendingAction === "reset" ? (
           temporaryPassword ? (
             <div className="space-y-2">
-              <p className="text-base text-stone-700 dark:text-slate-300/90">
+              <p className="text-base dark:text-slate-300">
                 Copy this temporary password now. It will not be shown again.
               </p>
               <code className="block break-all rounded-xl bg-stone-100 p-3 text-sm font-semibold text-ink">
@@ -235,7 +250,7 @@ export function AdminUserControls({ user }: { user: AdminUser }) {
               </code>
             </div>
           ) : (
-            <p className="text-base leading-7 text-stone-700 dark:text-slate-300/90">
+            <p className="text-base leading-7 dark:text-slate-300">
               A temporary password will replace the current one and sign the
               user out everywhere.
             </p>

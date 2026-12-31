@@ -155,12 +155,13 @@ export function AdminUserForm({
         <>
           <Button
             variant="outline"
+            size="sm"
             onClick={onClose}
             disabled={mutation.isPending}
           >
             Cancel
           </Button>
-          <Button type="submit" form={formId} loading={mutation.isPending}>
+          <Button size="sm" type="submit" form={formId} loading={mutation.isPending}>
             {isEditing ? "Save changes" : "Create person"}
           </Button>
         </>
